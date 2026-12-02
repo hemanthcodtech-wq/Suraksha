@@ -36,7 +36,7 @@ import './GetStarted.css';
 
 export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = false }) => {
   const [searchParams] = useSearchParams();
-  const preSelectedService = searchParams.get('service') || 'builder';
+  const preSelectedService = 'document';
 
   // Read stored customer if logged in or passed from props
   const storedCust = initialCustomer || (() => {
@@ -168,49 +168,61 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
     }
   };
 
-  useEffect(() => {
-    if (searchParams.get('service')) {
-      setSelectedService(searchParams.get('service'));
-      setFormData(prev => ({ ...prev, serviceType: searchParams.get('service') }));
-    }
-  }, [searchParams]);
-
   const serviceOptions = [
+    {
+      id: 'document',
+      title: 'Document Verification',
+      desc: 'Comprehensive scrutiny of sale deeds, link documents, 30-year EC, layout sanctions & tax receipts by bar-admitted advocates.',
+      icon: FileText,
+      featured: true,
+      disabled: false
+    },
     {
       id: 'builder',
       title: 'Builder Verification',
       desc: 'Company track record, litigations & RERA check',
-      icon: Building2
+      icon: Building2,
+      disabled: true
     },
     {
       id: 'land',
       title: 'Land & Plot Verification',
       desc: '30-year EC, ownership title & revenue records',
-      icon: Map
+      icon: Map,
+      disabled: true
     },
     {
       id: 'apartment',
       title: 'Apartment & Villa',
       desc: 'Sanctioned plans, OC/CC, UDS & builder deeds',
-      icon: HomeIcon
-    },
-    {
-      id: 'document',
-      title: 'Document Review',
-      desc: 'Scrutiny of sale deed, agreement & tax receipts',
-      icon: FileText
+      icon: HomeIcon,
+      disabled: true
     },
     {
       id: 'due-diligence',
       title: 'Legal Due Diligence',
       desc: '360° advocate opinion & risk scorecard',
-      icon: Scale
+      icon: Scale,
+      disabled: true
     }
   ];
 
-  const handleServiceSelect = (id) => {
-    setSelectedService(id);
-    setFormData({ ...formData, serviceType: id });
+  useEffect(() => {
+    const requested = searchParams.get('service');
+    const matched = serviceOptions.find((svc) => svc.id === requested && !svc.disabled);
+    if (matched) {
+      setSelectedService(matched.id);
+      setFormData(prev => ({ ...prev, serviceType: matched.id }));
+    } else {
+      setSelectedService('document');
+      setFormData(prev => ({ ...prev, serviceType: 'document' }));
+    }
+  }, [searchParams]);
+
+  const handleServiceSelect = (svc) => {
+    if (svc.disabled) return;
+    setSelectedService(svc.id);
+    setFormData({ ...formData, serviceType: svc.id });
   };
 
   const REQUIRED_DOC_CATEGORIES = [
@@ -512,29 +524,41 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                 >
                   <div className="step-pane-header">
                     <h3>Step 1: Choose Your Verification Service</h3>
-                    <p>Select the verification tier that best fits your property transaction.</p>
+                    <p>Document Verification is currently active and highlighted below. Additional service tiers are coming soon.</p>
                   </div>
 
                   <div className="service-selection-grid">
                     {serviceOptions.map((svc) => {
                       const Icon = svc.icon;
-                      const isSelected = selectedService === svc.id;
+                      const isSelected = !svc.disabled && selectedService === svc.id;
                       return (
                         <motion.div 
                           key={svc.id} 
-                          className={`service-option-card ${isSelected ? 'selected' : ''}`}
-                          onClick={() => handleServiceSelect(svc.id)}
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
+                          className={`service-option-card ${svc.featured ? 'featured' : ''} ${isSelected ? 'selected' : ''} ${svc.disabled ? 'disabled' : ''}`}
+                          onClick={() => handleServiceSelect(svc)}
+                          whileHover={svc.disabled ? undefined : { scale: 1.015 }}
+                          whileTap={svc.disabled ? undefined : { scale: 0.985 }}
+                          aria-disabled={svc.disabled}
                         >
-                          <div className="service-option-icon">
-                            <Icon size={24} />
+                          <div className="service-card-top-row">
+                            <div className="service-option-icon">
+                              <Icon size={24} />
+                            </div>
+                            {svc.disabled ? (
+                              <span className="service-status-pill coming-soon">Coming Soon</span>
+                            ) : (
+                              <span className="service-status-pill active-service">
+                                <Check size={12} /> Active Service
+                              </span>
+                            )}
                           </div>
                           <h4>{svc.title}</h4>
                           <p>{svc.desc}</p>
-                          <div className="service-radio">
-                            <div className={`radio-dot ${isSelected ? 'checked' : ''}`}></div>
-                          </div>
+                          {!svc.disabled && (
+                            <div className="service-radio">
+                              <div className={`radio-dot ${isSelected ? 'checked' : ''}`}></div>
+                            </div>
+                          )}
                         </motion.div>
                       );
                     })}

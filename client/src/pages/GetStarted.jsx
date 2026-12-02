@@ -1,12 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
-  Building2, 
-  Map, 
-  Home as HomeIcon, 
   FileText, 
-  Scale, 
   Upload, 
   CheckCircle2, 
   ArrowRight, 
@@ -48,7 +44,6 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
     }
   })();
 
-  const [activeStep, setActiveStep] = useState(1);
   const [selectedService, setSelectedService] = useState(preSelectedService);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [caseId, setCaseId] = useState('');
@@ -87,85 +82,49 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
   const [errors, setErrors] = useState({});
   const formCardRef = React.useRef(null);
 
-  const validateStep = (step) => {
+  const validateForm = () => {
     const newErrors = {};
 
-    if (step === 1) {
-      if (!selectedService) {
-        newErrors.serviceType = 'Please select a verification service to continue.';
-      }
+    if (!selectedService) {
+      newErrors.serviceType = 'Please select Document Verification to continue.';
     }
-
-    if (step === 2) {
-      if (!formData.propertyType?.trim()) {
-        newErrors.propertyType = 'Property category is required';
-      }
-      if (!formData.city?.trim()) {
-        newErrors.city = 'City & State is required';
-      }
-      if (!formData.projectOrSurvey?.trim()) {
-        newErrors.projectOrSurvey = 'Project / Layout / Society name is required';
-      }
-      if (!formData.sellerOrBuilder?.trim()) {
-        newErrors.sellerOrBuilder = 'Builder / Developer / Seller name is required';
-      }
-      if (!formData.comments?.trim()) {
-        newErrors.comments = 'Please provide notes or specific concerns to guide our verification';
-      }
+    if (!formData.propertyType?.trim()) {
+      newErrors.propertyType = 'Property category is required';
     }
-
-    if (step === 3) {
-      if (formData.uploadedFilesCount === 0) {
-        newErrors.propertyDocs = 'Please upload at least one relevant property document';
-      }
-      if (!formData.customerName?.trim()) {
-        newErrors.customerName = 'Full legal name is required';
-      }
-      if (!formData.customerPhone?.trim()) {
-        newErrors.customerPhone = 'Mobile number is required';
-      } else if (!/^[0-9+\s-]{8,15}$/.test(formData.customerPhone.trim())) {
-        newErrors.customerPhone = 'Please enter a valid mobile number';
-      }
-      if (!formData.customerEmail?.trim()) {
-        newErrors.customerEmail = 'Email address is required';
-      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.customerEmail.trim())) {
-        newErrors.customerEmail = 'Please enter a valid email address';
-      }
-      if (!paymentScreenshotFile) {
-        newErrors.paymentScreenshot = 'Please upload the payment transaction screenshot after scanning the QR code';
-      }
+    if (!formData.city?.trim()) {
+      newErrors.city = 'City & State is required';
+    }
+    if (!formData.projectOrSurvey?.trim()) {
+      newErrors.projectOrSurvey = 'Project / Layout / Society name is required';
+    }
+    if (!formData.sellerOrBuilder?.trim()) {
+      newErrors.sellerOrBuilder = 'Builder / Developer / Seller name is required';
+    }
+    if (!formData.comments?.trim()) {
+      newErrors.comments = 'Please provide notes or specific concerns to guide our verification';
+    }
+    if (formData.uploadedFilesCount === 0) {
+      newErrors.propertyDocs = 'Please upload at least one relevant property document';
+    }
+    if (!formData.customerName?.trim()) {
+      newErrors.customerName = 'Full legal name is required';
+    }
+    if (!formData.customerPhone?.trim()) {
+      newErrors.customerPhone = 'Mobile number is required';
+    } else if (!/^[0-9+\s-]{8,15}$/.test(formData.customerPhone.trim())) {
+      newErrors.customerPhone = 'Please enter a valid mobile number';
+    }
+    if (!formData.customerEmail?.trim()) {
+      newErrors.customerEmail = 'Email address is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.customerEmail.trim())) {
+      newErrors.customerEmail = 'Please enter a valid email address';
+    }
+    if (!paymentScreenshotFile) {
+      newErrors.paymentScreenshot = 'Please upload the payment transaction screenshot after scanning the QR code';
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  };
-
-  const goToStep = (stepNumber) => {
-    // If going forward, validate current step first
-    if (stepNumber > activeStep) {
-      const isValid = validateStep(activeStep);
-      if (!isValid) {
-        // Smooth scroll to top of form so error is visible
-        if (formCardRef.current) {
-          const offsetTop = formCardRef.current.getBoundingClientRect().top + window.scrollY - 90;
-          window.scrollTo({ top: Math.max(0, offsetTop), behavior: 'smooth' });
-        }
-        return;
-      }
-    }
-
-    setErrors({});
-    setActiveStep(stepNumber);
-    // Smoothly scroll to the intake form card / stepper at the top
-    if (formCardRef.current) {
-      const offsetTop = formCardRef.current.getBoundingClientRect().top + window.scrollY - 90;
-      window.scrollTo({
-        top: Math.max(0, offsetTop),
-        behavior: 'smooth'
-      });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
   };
 
   const serviceOptions = [
@@ -174,53 +133,16 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
       title: 'Document Verification',
       desc: 'Comprehensive scrutiny of sale deeds, link documents, 30-year EC, layout sanctions & tax receipts by bar-admitted advocates.',
       icon: FileText,
-      featured: true,
-      disabled: false
-    },
-    {
-      id: 'builder',
-      title: 'Builder Verification',
-      desc: 'Company track record, litigations & RERA check',
-      icon: Building2,
-      disabled: true
-    },
-    {
-      id: 'land',
-      title: 'Land & Plot Verification',
-      desc: '30-year EC, ownership title & revenue records',
-      icon: Map,
-      disabled: true
-    },
-    {
-      id: 'apartment',
-      title: 'Apartment & Villa',
-      desc: 'Sanctioned plans, OC/CC, UDS & builder deeds',
-      icon: HomeIcon,
-      disabled: true
-    },
-    {
-      id: 'due-diligence',
-      title: 'Legal Due Diligence',
-      desc: '360° advocate opinion & risk scorecard',
-      icon: Scale,
-      disabled: true
+      featured: true
     }
   ];
 
   useEffect(() => {
-    const requested = searchParams.get('service');
-    const matched = serviceOptions.find((svc) => svc.id === requested && !svc.disabled);
-    if (matched) {
-      setSelectedService(matched.id);
-      setFormData(prev => ({ ...prev, serviceType: matched.id }));
-    } else {
-      setSelectedService('document');
-      setFormData(prev => ({ ...prev, serviceType: 'document' }));
-    }
+    setSelectedService('document');
+    setFormData(prev => ({ ...prev, serviceType: 'document' }));
   }, [searchParams]);
 
   const handleServiceSelect = (svc) => {
-    if (svc.disabled) return;
     setSelectedService(svc.id);
     setFormData({ ...formData, serviceType: svc.id });
   };
@@ -302,7 +224,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const isValid = validateStep(3);
+    const isValid = validateForm();
     if (!isValid) {
       if (formCardRef.current) {
         const offsetTop = formCardRef.current.getBoundingClientRect().top + window.scrollY - 90;
@@ -395,22 +317,12 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
       </div>
 
       <div className="container verification-container">
-        {/* Progress Tracker (3 Steps) */}
+        {/* One-Step Verification Header */}
         {!isSubmitted && (
           <div className="intake-stepper">
-            <div className={`stepper-step ${activeStep >= 1 ? 'active' : ''} ${activeStep > 1 ? 'completed' : ''}`}>
+            <div className="stepper-step active">
               <div className="stepper-circle">1</div>
-              <span>Select Service</span>
-            </div>
-            <div className="stepper-divider"></div>
-            <div className={`stepper-step ${activeStep >= 2 ? 'active' : ''} ${activeStep > 2 ? 'completed' : ''}`}>
-              <div className="stepper-circle">2</div>
-              <span>Property Details</span>
-            </div>
-            <div className="stepper-divider"></div>
-            <div className={`stepper-step ${activeStep >= 3 ? 'active' : ''}`}>
-              <div className="stepper-circle">3</div>
-              <span>Documents & Contact</span>
+              <span>One-Step Verification — Service, Property Details, Documents & Payment</span>
             </div>
           </div>
         )}
@@ -509,212 +421,137 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
             </div>
           </motion.div>
         ) : (
-          /* INTAKE FORM WITH ANIMATED STEP PANES */
+          /* ONE-STEP VERIFICATION FORM */
           <form ref={formCardRef} onSubmit={handleSubmit} className="intake-form-box">
-            <AnimatePresence mode="wait">
-              {/* STEP 1: SELECT SERVICE */}
-              {activeStep === 1 && (
-                <motion.div 
-                  key="step1"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.4, ease: luxuryEasing }}
-                  className="intake-step-pane"
-                >
-                  <div className="step-pane-header">
-                    <h3>Step 1: Choose Your Verification Service</h3>
-                    <p>Document Verification is currently active and highlighted below. Additional service tiers are coming soon.</p>
-                  </div>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: luxuryEasing }}
+              className="intake-step-pane"
+            >
+              <div className="step-pane-header">
+                <h3>One-Step Document Verification</h3>
+                <p>Complete your Document Verification request in one single step — review service, enter property details, upload documents, and attach payment proof.</p>
+              </div>
 
-                  <div className="service-selection-grid">
-                    {serviceOptions.map((svc) => {
-                      const Icon = svc.icon;
-                      const isSelected = !svc.disabled && selectedService === svc.id;
-                      return (
-                        <motion.div 
-                          key={svc.id} 
-                          className={`service-option-card ${svc.featured ? 'featured' : ''} ${isSelected ? 'selected' : ''} ${svc.disabled ? 'disabled' : ''}`}
-                          onClick={() => handleServiceSelect(svc)}
-                          whileHover={svc.disabled ? undefined : { scale: 1.015 }}
-                          whileTap={svc.disabled ? undefined : { scale: 0.985 }}
-                          aria-disabled={svc.disabled}
-                        >
-                          <div className="service-card-top-row">
-                            <div className="service-option-icon">
-                              <Icon size={24} />
-                            </div>
-                            {svc.disabled ? (
-                              <span className="service-status-pill coming-soon">Coming Soon</span>
-                            ) : (
-                              <span className="service-status-pill active-service">
-                                <Check size={12} /> Active Service
-                              </span>
-                            )}
-                          </div>
-                          <h4>{svc.title}</h4>
-                          <p>{svc.desc}</p>
-                          {!svc.disabled && (
-                            <div className="service-radio">
-                              <div className={`radio-dot ${isSelected ? 'checked' : ''}`}></div>
-                            </div>
-                          )}
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-
-                  <div className="step-nav-row flex-end">
-                    <MagneticButton strength={12}>
-                      <button 
-                        type="button" 
-                        className="btn-intake-continue"
-                        onClick={() => goToStep(2)}
-                      >
-                        <span>Continue to Property Details</span>
-                        <ArrowRight size={18} />
-                      </button>
-                    </MagneticButton>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* STEP 2: PROPERTY DETAILS */}
-              {activeStep === 2 && (
-                <motion.div 
-                  key="step2"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.4, ease: luxuryEasing }}
-                  className="intake-step-pane"
-                >
-                  <div className="step-pane-header">
-                    <h3>Step 2: Property Particulars</h3>
-                    <p>Provide basic information to help our advocates locate revenue & municipal records.</p>
-                  </div>
-
-                  <div className="form-grid-2">
-                    <div className={`form-field ${errors.propertyType ? 'field-error' : ''}`}>
-                      <label>Property Category *</label>
-                      <select 
-                        required
-                        value={formData.propertyType}
-                        onChange={(e) => {
-                          setFormData({...formData, propertyType: e.target.value});
-                          if (errors.propertyType) setErrors(prev => ({...prev, propertyType: null}));
-                        }}
-                      >
-                        <option value="Apartment / Flat">Apartment / Flat</option>
-                        <option value="Independent Villa">Independent Villa</option>
-                        <option value="Open Plot / Layout">Open Plot / Layout</option>
-                        <option value="Agricultural Land">Agricultural Land</option>
-                        <option value="Commercial Space">Commercial Space</option>
-                      </select>
-                      {errors.propertyType && <span className="field-error-msg">{errors.propertyType}</span>}
-                    </div>
-
-                    <div className={`form-field ${errors.city ? 'field-error' : ''}`}>
-                      <label>City & State *</label>
-                      <input 
-                        type="text" 
-                        placeholder="e.g. Hyderabad, Telangana" 
-                        required 
-                        value={formData.city}
-                        onChange={(e) => {
-                          setFormData({...formData, city: e.target.value});
-                          if (errors.city) setErrors(prev => ({...prev, city: null}));
-                        }}
-                      />
-                      {errors.city && <span className="field-error-msg">{errors.city}</span>}
-                    </div>
-                  </div>
-
-                  <div className="form-grid-2">
-                    <div className={`form-field ${errors.projectOrSurvey ? 'field-error' : ''}`}>
-                      <label>Project / Layout / Society Name *</label>
-                      <input 
-                        type="text" 
-                        placeholder="e.g. Prestige High Fields / Survey No. 84" 
-                        required 
-                        value={formData.projectOrSurvey}
-                        onChange={(e) => {
-                          setFormData({...formData, projectOrSurvey: e.target.value});
-                          if (errors.projectOrSurvey) setErrors(prev => ({...prev, projectOrSurvey: null}));
-                        }}
-                      />
-                      {errors.projectOrSurvey && <span className="field-error-msg">{errors.projectOrSurvey}</span>}
-                    </div>
-
-                    <div className={`form-field ${errors.sellerOrBuilder ? 'field-error' : ''}`}>
-                      <label>Builder / Developer / Seller Name *</label>
-                      <input 
-                        type="text" 
-                        placeholder="e.g. Prestige Group or Seller Name" 
-                        required
-                        value={formData.sellerOrBuilder}
-                        onChange={(e) => {
-                          setFormData({...formData, sellerOrBuilder: e.target.value});
-                          if (errors.sellerOrBuilder) setErrors(prev => ({...prev, sellerOrBuilder: null}));
-                        }}
-                      />
-                      {errors.sellerOrBuilder && <span className="field-error-msg">{errors.sellerOrBuilder}</span>}
-                    </div>
-                  </div>
-
-                  <div className={`form-field ${errors.comments ? 'field-error' : ''}`}>
-                    <label>Additional Notes / Specific Concerns *</label>
-                    <textarea 
-                      rows={3} 
-                      required
-                      placeholder="Mention specific concerns such as delay in OC, ancestral title dispute history, or bank mortgage questions..."
-                      value={formData.comments}
-                      onChange={(e) => {
-                        setFormData({...formData, comments: e.target.value});
-                        if (errors.comments) setErrors(prev => ({...prev, comments: null}));
-                      }}
-                    ></textarea>
-                    {errors.comments && <span className="field-error-msg">{errors.comments}</span>}
-                  </div>
-
-                  <div className="step-nav-row">
-                    <button 
-                      type="button" 
-                      className="btn-intake-back"
-                      onClick={() => goToStep(1)}
+              <div className="service-selection-grid" style={{ marginBottom: '2rem' }}>
+                {serviceOptions.map((svc) => {
+                  const Icon = svc.icon;
+                  const isSelected = selectedService === svc.id;
+                  return (
+                    <motion.div 
+                      key={svc.id} 
+                      className={`service-option-card ${svc.featured ? 'featured' : ''} ${isSelected ? 'selected' : ''}`}
+                      onClick={() => handleServiceSelect(svc)}
+                      whileHover={{ scale: 1.01 }}
+                      whileTap={{ scale: 0.99 }}
                     >
-                      <span>Back</span>
-                    </button>
-                    <MagneticButton strength={12}>
-                      <button 
-                        type="button" 
-                        className="btn-intake-continue"
-                        onClick={() => goToStep(3)}
-                      >
-                        <span>Continue to Documents & Contact</span>
-                        <ArrowRight size={18} />
-                      </button>
-                    </MagneticButton>
-                  </div>
-                </motion.div>
-              )}
+                      <div className="service-card-top-row">
+                        <div className="service-option-icon">
+                          <Icon size={24} />
+                        </div>
+                        <span className="service-status-pill active-service">
+                          <Check size={12} /> Active Service
+                        </span>
+                      </div>
+                      <h4>{svc.title}</h4>
+                      <p>{svc.desc}</p>
+                      <div className="service-radio">
+                        <div className={`radio-dot ${isSelected ? 'checked' : ''}`}></div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
 
-              {/* STEP 3: DOCUMENTS & CONTACT */}
-              {activeStep === 3 && (
-                <motion.div 
-                  key="step3"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.4, ease: luxuryEasing }}
-                  className="intake-step-pane"
-                >
-                  <div className="step-pane-header">
-                    <h3>Step 3: Document Upload & Your Contact</h3>
-                    <p>Upload any available paperwork and provide contact details for quotation delivery.</p>
-                  </div>
+              <div className="form-section-title-tag">1. Property Particulars</div>
 
-                  {/* Individual Upload Options for each Document */}
+              <div className="form-grid-2">
+                <div className={`form-field ${errors.propertyType ? 'field-error' : ''}`}>
+                  <label>Property Category *</label>
+                  <select 
+                    required
+                    value={formData.propertyType}
+                    onChange={(e) => {
+                      setFormData({...formData, propertyType: e.target.value});
+                      if (errors.propertyType) setErrors(prev => ({...prev, propertyType: null}));
+                    }}
+                  >
+                    <option value="Apartment / Flat">Apartment / Flat</option>
+                    <option value="Independent Villa">Independent Villa</option>
+                    <option value="Open Plot / Layout">Open Plot / Layout</option>
+                    <option value="Agricultural Land">Agricultural Land</option>
+                    <option value="Commercial Space">Commercial Space</option>
+                  </select>
+                  {errors.propertyType && <span className="field-error-msg">{errors.propertyType}</span>}
+                </div>
+
+                <div className={`form-field ${errors.city ? 'field-error' : ''}`}>
+                  <label>City & State *</label>
+                  <input 
+                    type="text" 
+                    placeholder="e.g. Hyderabad, Telangana" 
+                    required 
+                    value={formData.city}
+                    onChange={(e) => {
+                      setFormData({...formData, city: e.target.value});
+                      if (errors.city) setErrors(prev => ({...prev, city: null}));
+                    }}
+                  />
+                  {errors.city && <span className="field-error-msg">{errors.city}</span>}
+                </div>
+              </div>
+
+              <div className="form-grid-2">
+                <div className={`form-field ${errors.projectOrSurvey ? 'field-error' : ''}`}>
+                  <label>Project / Layout / Society Name *</label>
+                  <input 
+                    type="text" 
+                    placeholder="e.g. Prestige High Fields / Survey No. 84" 
+                    required 
+                    value={formData.projectOrSurvey}
+                    onChange={(e) => {
+                      setFormData({...formData, projectOrSurvey: e.target.value});
+                      if (errors.projectOrSurvey) setErrors(prev => ({...prev, projectOrSurvey: null}));
+                    }}
+                  />
+                  {errors.projectOrSurvey && <span className="field-error-msg">{errors.projectOrSurvey}</span>}
+                </div>
+
+                <div className={`form-field ${errors.sellerOrBuilder ? 'field-error' : ''}`}>
+                  <label>Builder / Developer / Seller Name *</label>
+                  <input 
+                    type="text" 
+                    placeholder="e.g. Prestige Group or Seller Name" 
+                    required
+                    value={formData.sellerOrBuilder}
+                    onChange={(e) => {
+                      setFormData({...formData, sellerOrBuilder: e.target.value});
+                      if (errors.sellerOrBuilder) setErrors(prev => ({...prev, sellerOrBuilder: null}));
+                    }}
+                  />
+                  {errors.sellerOrBuilder && <span className="field-error-msg">{errors.sellerOrBuilder}</span>}
+                </div>
+              </div>
+
+              <div className={`form-field ${errors.comments ? 'field-error' : ''}`}>
+                <label>Additional Notes / Specific Concerns *</label>
+                <textarea 
+                  rows={3} 
+                  required
+                  placeholder="Mention specific concerns such as delay in OC, ancestral title dispute history, or bank mortgage questions..."
+                  value={formData.comments}
+                  onChange={(e) => {
+                    setFormData({...formData, comments: e.target.value});
+                    if (errors.comments) setErrors(prev => ({...prev, comments: null}));
+                  }}
+                ></textarea>
+                {errors.comments && <span className="field-error-msg">{errors.comments}</span>}
+              </div>
+
+              <div className="form-section-title-tag">2. Document Upload</div>
+
+              {/* Individual Upload Options for each Document */}
                   <div className={`upload-dropzone-box ${errors.propertyDocs ? 'field-error' : ''}`}>
                     <div className="docs-section-heading">
                       <div>
@@ -840,7 +677,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                     </div>
                   </div>
 
-                  <div className="form-section-title-tag">Contact Information for Quotation</div>
+                  <div className="form-section-title-tag">3. Contact Information</div>
 
                   <div className="form-grid-3">
                     <div className={`form-field ${errors.customerName ? 'field-error' : ''}`}>
@@ -995,14 +832,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                     </div>
                   </div>
 
-                  <div className="step-nav-row">
-                    <button 
-                      type="button" 
-                      className="btn-intake-back"
-                      onClick={() => goToStep(2)}
-                    >
-                      <span>Back</span>
-                    </button>
+                  <div className="step-nav-row flex-end">
                     <MagneticButton strength={14}>
                       <button 
                         type="submit" 
@@ -1015,90 +845,13 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                     </MagneticButton>
                   </div>
                 </motion.div>
-              )}
-            </AnimatePresence>
           </form>
         )}
 
         {/* Informative & Trust Content Below Form (Hidden in Customer Portal mode) */}
         {!isCustomerPortal && (
           <div className="verification-bottom-content">
-            {/* 1. Value / Trust Highlights */}
-            <div className="bottom-trust-grid">
-              <div className="bottom-trust-card">
-                <div className="bottom-trust-icon-box">
-                  <Scale size={24} />
-                </div>
-                <div>
-                  <h4>Bar-Admitted Real Estate Advocates</h4>
-                  <p>Every submitted title is scrutinized by seasoned High Court & District property legal specialists, never algorithms or automated bots.</p>
-                </div>
-              </div>
-
-              <div className="bottom-trust-card">
-                <div className="bottom-trust-icon-box">
-                  <ShieldCheck size={24} />
-                </div>
-                <div>
-                  <h4>30-Year Comprehensive Lineage Check</h4>
-                  <p>Detailed verification of parent deeds, Encumbrance Certificates (EC), revenue patta, khata records, and court index litigation.</p>
-                </div>
-              </div>
-
-              <div className="bottom-trust-card">
-                <div className="bottom-trust-icon-box">
-                  <FileText size={24} />
-                </div>
-                <div>
-                  <h4>Certified Legal Opinion Report</h4>
-                  <p>Receive an advocate-signed written opinion with clear risk categorization (Low / Moderate / High) and actionable purchase advisory.</p>
-                </div>
-              </div>
-
-              <div className="bottom-trust-card">
-                <div className="bottom-trust-icon-box">
-                  <Clock size={24} />
-                </div>
-                <div>
-                  <h4>Fast 3–5 Day Turnaround</h4>
-                  <p>Live progress tracking directly from your client dashboard with dedicated coordinator support and express options available.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* 2. Verification Process Roadmap */}
-            <div className="bottom-process-section">
-              <div className="bottom-section-header">
-                <span className="bottom-badge">How It Works</span>
-                <h3 className="bottom-title">Your 4-Step Verification Journey</h3>
-                <p className="bottom-subtitle">Transparent legal due diligence engineered to protect your capital and eliminate real-estate blindspots.</p>
-              </div>
-
-              <div className="bottom-steps-grid">
-                <div className="bottom-step-item">
-                  <div className="bottom-step-number">01</div>
-                  <h5>Submit Property Intake</h5>
-                  <p>Select service type, enter property location, and share seller/builder details via the intake form above.</p>
-                </div>
-                <div className="bottom-step-item">
-                  <div className="bottom-step-number">02</div>
-                  <h5>Upload Title Documents</h5>
-                  <p>Upload sale deeds, layout sanctions, EC, or tax receipts into our 256-bit encrypted security vault.</p>
-                </div>
-                <div className="bottom-step-item">
-                  <div className="bottom-step-number">03</div>
-                  <h5>Advocate Title Scrutiny</h5>
-                  <p>Assigned legal counsel verifies revenue records, sub-registrar registers, and identifies potential encumbrances.</p>
-                </div>
-                <div className="bottom-step-item">
-                  <div className="bottom-step-number">04</div>
-                  <h5>Download Certified Report</h5>
-                  <p>Get your final advocate-signed legal opinion report and direct phone consult before releasing token money.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* 3. Frequently Asked Questions */}
+            {/* Frequently Asked Questions */}
             <div className="bottom-faq-section">
               <div className="bottom-section-header">
                 <span className="bottom-badge">Help & Guidance</span>

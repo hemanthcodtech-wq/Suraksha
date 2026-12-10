@@ -21,7 +21,9 @@ import {
   Plus,
   QrCode,
   Image as ImageIcon,
-  Check
+  Check,
+  Copy,
+  Smartphone
 } from 'lucide-react';
 import { luxuryEasing, unravelContainer, unravelItem, fadeUpVariant } from '../components/animation/motionVariants';
 import ScrollReveal, { UnravelHeading } from '../components/animation/ScrollReveal';
@@ -52,6 +54,93 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
   const [paymentScreenshotFile, setPaymentScreenshotFile] = useState(null);
   const [paymentScreenshotPreview, setPaymentScreenshotPreview] = useState(null);
   const [transactionId, setTransactionId] = useState('');
+  const [selectedUpiApp, setSelectedUpiApp] = useState('gpay');
+  const [upiCopied, setUpiCopied] = useState(false);
+
+  const UPI_ID = 'gurrala388@federal';
+  const PAYEE_NAME = 'GURRALA RAMAKANTH RAYAL';
+  const REGISTRATION_FEE = '4999';
+
+  const upiApps = [
+    {
+      id: 'gpay',
+      name: 'Google Pay',
+      scheme: `tez://upi/pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${REGISTRATION_FEE}&cu=INR&tn=${encodeURIComponent('Asset Verify Verification Fee')}`,
+      icon: (
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+        </svg>
+      )
+    },
+    {
+      id: 'phonepe',
+      name: 'PhonePe',
+      scheme: `phonepe://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${REGISTRATION_FEE}&cu=INR&tn=${encodeURIComponent('Asset Verify Verification Fee')}`,
+      icon: (
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#5F259F" />
+          <path fill="#FFFFFF" d="M14.7 6.4h-2.5L9.8 9.2H7.6v2.1h1.7v4.5c0 1.4.9 2.2 2.3 2.2.7 0 1.3-.2 1.8-.4v-1.9c-.4.2-.8.3-1.2.3-.5 0-.8-.3-.8-.8v-3.9h2.2v3.7h2.1v-3.7h1.1V9.2h-1.1V8c0-.9-.5-1.6-1-1.6Zm-1 2.8h-2.2l1.6-1.5h.6v1.5Z" />
+        </svg>
+      )
+    },
+    {
+      id: 'paytm',
+      name: 'Paytm',
+      scheme: `paytmmp://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${REGISTRATION_FEE}&cu=INR&tn=${encodeURIComponent('Asset Verify Verification Fee')}`,
+      icon: (
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#00BAF2" />
+          <path fill="#002E6E" d="M4.5 9.2h2.8c1.2 0 2 .7 2 1.8 0 1.2-.8 1.9-2 1.9H6.1v2H4.5V9.2Zm1.6 2.5h1c.4 0 .7-.2.7-.6s-.3-.6-.7-.6h-1v1.2Z" />
+          <path fill="#FFFFFF" d="M10.4 9.2h3.1c1.1 0 1.8.6 1.8 1.5 0 .6-.3 1.1-.8 1.3.7.2 1.1.7 1.1 1.4 0 1-.8 1.6-2 1.6h-3.2V9.2Zm1.5 2.2h1.2c.4 0 .7-.2.7-.5s-.3-.5-.7-.5h-1.2v1Zm0 2.3h1.4c.4 0 .7-.2.7-.6 0-.3-.3-.6-.7-.6h-1.4v1.2ZM16.8 9.2h2.7v1.3h-1.2v4.5h-1.5V9.2Z" />
+        </svg>
+      )
+    },
+    {
+      id: 'bhim',
+      name: 'BHIM UPI',
+      scheme: `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${REGISTRATION_FEE}&cu=INR&tn=${encodeURIComponent('Asset Verify Verification Fee')}`,
+      icon: (
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+          <path fill="#F37021" d="M7.2 5.5 13.8 12l-6.6 6.5 2-6.5-2-6.5Z" />
+          <path fill="#008C45" d="M11.6 5.5 18.2 12l-6.6 6.5 2-6.5-2-6.5Z" />
+        </svg>
+      )
+    },
+    {
+      id: 'amazon',
+      name: 'Amazon Pay',
+      scheme: `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${REGISTRATION_FEE}&cu=INR&tn=${encodeURIComponent('Asset Verify Verification Fee')}`,
+      icon: (
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#232F3E" />
+          <path fill="#FF9900" d="M5.5 14.8c3.8 2.4 9.1 2.5 12.8.2.4-.2.8.2.4.6-3.7 3.1-9.7 3.1-13.6.1-.4-.3 0-1.1.4-.9Z" />
+          <path fill="#FF9900" d="M17.2 13.7c1.1-.1 2.1.1 2.4.5.3.3 0 1.4-.6 2.1-.2.3-.5.1-.4-.2.3-.7.4-1.3.2-1.5-.2-.2-.9-.3-1.6-.2-.3.1-.4-.6 0-.7Z" />
+          <path fill="#FFFFFF" d="M12.2 6.8c1.5 0 2.5.8 2.5 2.2v3.6h-1.4v-.8c-.4.6-1 .9-1.8.9-1.1 0-1.9-.7-1.9-1.7 0-1.1.9-1.7 2.4-1.7h1.3v-.3c0-.7-.5-1.1-1.3-1.1-.6 0-1.2.2-1.7.5l-.5-1c.7-.4 1.5-.6 2.4-.6Zm-.3 3.7c-.7 0-1.1.3-1.1.8 0 .4.3.7.9.7.8 0 1.4-.5 1.4-1.3v-.2h-1.2Z" />
+        </svg>
+      )
+    },
+    {
+      id: 'other',
+      name: 'Any UPI App',
+      scheme: `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${REGISTRATION_FEE}&cu=INR&tn=${encodeURIComponent('Asset Verify Verification Fee')}`,
+      icon: (
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#0B2D52" />
+          <path fill="#D4AF37" d="M7 7h4v4H7V7Zm6 0h4v4h-4V7ZM7 13h4v4H7v-4Zm7 0h1.5v1.5H14V13Zm1.5 1.5H17V16h-1.5v-1.5ZM14 16h1.5v1.5H14V16Z" />
+        </svg>
+      )
+    }
+  ];
+
+  const handleCopyUpiId = () => {
+    navigator.clipboard?.writeText(UPI_ID);
+    setUpiCopied(true);
+    setTimeout(() => setUpiCopied(false), 2200);
+  };
 
   const [formData, setFormData] = useState({
     serviceType: preSelectedService,
@@ -302,15 +391,15 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
             animate="visible"
           >
             <motion.span variants={fadeUpVariant} className="section-badge section-badge-dark">
-              Intake Portal
+              Asset Verify • Intake Portal
             </motion.span>
             <div style={{ overflow: 'hidden', margin: '0.6rem 0' }}>
               <motion.h1 variants={unravelItem} className="verification-main-title">
-                Start Property Legal Verification
+                Start Property Document Verification
               </motion.h1>
             </div>
             <motion.p variants={fadeUpVariant} className="verification-main-subtitle">
-              Submit your property particulars to receive a case-specific quotation and initiate advocate verification.
+              Submit your property documents in one simple step for bar-admitted advocate review and a certified legal opinion.
             </motion.p>
           </motion.div>
         </div>
@@ -738,12 +827,62 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                     <div className="scanner-payment-header">
                       <div className="scanner-badge">
                         <QrCode size={16} />
-                        <span>UPI SCAN & PAY</span>
+                        <span>ALL UPI APPS & QR SCANNER</span>
                       </div>
-                      <h4>Scan QR & Upload Payment Screenshot</h4>
+                      <h4>Pay ₹4,999 via Any UPI App & Upload Payment Screenshot</h4>
                       <p>
-                        Please scan the official Property Suraksha UPI QR code to complete the verification registration fee (<strong>₹4999</strong>). After payment, upload your transaction screenshot below for Administrator approval.
+                        Choose your preferred UPI app or scan the official Asset Verify QR code to pay the registration fee (<strong>₹4,999</strong>). After payment, <strong>upload your payment screenshot below</strong> in one step to submit your verification request.
                       </p>
+                    </div>
+
+                    {/* All UPI Options with Branded Icons */}
+                    <div className="upi-apps-selector-block">
+                      <span className="upi-apps-label">Select Your UPI Payment App:</span>
+                      <div className="upi-apps-grid">
+                        {upiApps.map((app) => {
+                          const isSelected = selectedUpiApp === app.id;
+                          return (
+                            <button
+                              key={app.id}
+                              type="button"
+                              className={`upi-app-pill ${isSelected ? 'active' : ''}`}
+                              onClick={() => setSelectedUpiApp(app.id)}
+                            >
+                              <span className="upi-app-icon">{app.icon}</span>
+                              <span className="upi-app-name">{app.name}</span>
+                              {isSelected && (
+                                <span className="upi-app-check">
+                                  <Check size={12} />
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {/* Quick UPI Pay Link (Mobile) + Copy UPI ID Bar */}
+                      <div className="upi-quick-actions-bar">
+                        <div className="upi-id-copy-box">
+                          <span className="upi-id-prefix">UPI ID:</span>
+                          <code className="upi-id-value">{UPI_ID}</code>
+                          <button
+                            type="button"
+                            className="upi-copy-btn"
+                            onClick={handleCopyUpiId}
+                          >
+                            {upiCopied ? <Check size={14} /> : <Copy size={14} />}
+                            <span>{upiCopied ? 'Copied!' : 'Copy UPI ID'}</span>
+                          </button>
+                        </div>
+
+                        <a
+                          href={upiApps.find((a) => a.id === selectedUpiApp)?.scheme || `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${REGISTRATION_FEE}&cu=INR`}
+                          className="upi-direct-pay-btn"
+                        >
+                          <Smartphone size={15} />
+                          <span>Pay ₹4,999 via {upiApps.find((a) => a.id === selectedUpiApp)?.name || 'UPI App'}</span>
+                        </a>
+                      </div>
                     </div>
 
                     <div className="scanner-payment-body">
@@ -752,7 +891,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                         <div className="scanner-image-wrapper">
                           <img 
                             src={scannerImg} 
-                            alt="Property Suraksha Payment QR Code" 
+                            alt="Asset Verify Payment QR Code" 
                             className="scanner-qr-image" 
                           />
                         </div>
@@ -761,7 +900,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                             <Check size={13} /> Official UPI Scanner
                           </span>
                           <span className="scanner-amount-label">Registration Fee: ₹4,999</span>
-                          <span className="scanner-helper-text">Accepts Google Pay, PhonePe, Paytm & all UPI Apps</span>
+                          <span className="scanner-helper-text">Scan with Google Pay, PhonePe, Paytm, BHIM or any UPI App</span>
                         </div>
                       </div>
 
@@ -778,7 +917,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                         </div>
 
                         <div className={`form-field ${errors.paymentScreenshot ? 'field-error' : ''}`}>
-                          <label>Payment Screenshot *</label>
+                          <label>Upload Payment Screenshot * (Required to Submit)</label>
                           <div className="screenshot-dropzone">
                             <input 
                               type="file" 
@@ -811,8 +950,8 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                                   <div className="upload-icon-circle">
                                     <Upload size={22} />
                                   </div>
-                                  <strong>Upload Payment Screenshot</strong>
-                                  <p>Select screenshot image (JPG, PNG) showing successful payment of ₹4,999</p>
+                                  <strong>Please Upload Your Payment Screenshot Here</strong>
+                                  <p>Attach screenshot (JPG, PNG, PDF) showing completed ₹4,999 payment via {upiApps.find((a) => a.id === selectedUpiApp)?.name || 'UPI'}</p>
                                 </div>
                               )}
                             </label>
@@ -825,7 +964,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                         <div className="approval-warning-notice">
                           <Clock size={16} />
                           <span>
-                            <strong>Admin Approval Required:</strong> Your case will be immediately submitted to the Administrator for screenshot verification. Once approved, it appears in New Clients for advocate assignment.
+                            <strong>One-Step Submission & Admin Approval:</strong> Once you attach your payment screenshot and submit below, your case is sent directly to the Administrator for quick approval and advocate assignment.
                           </span>
                         </div>
                       </div>

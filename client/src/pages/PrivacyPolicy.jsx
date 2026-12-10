@@ -28,7 +28,7 @@ export const PrivacyPolicy = () => {
             <span className="policy-tag-badge">DATA GOVERNANCE</span>
             <h1 className="policy-title">Privacy & Data Protection Policy</h1>
             <p className="policy-meta">
-              <strong>PROPERTY SURAKSHA</strong> • Last Updated: October 2026 • DPDP Act (India) Compliant
+              <strong>ASSET VERIFY</strong> • Last Updated: October 2026 • DPDP Act (India) Compliant
             </p>
           </div>
         </div>
@@ -43,7 +43,7 @@ export const PrivacyPolicy = () => {
                 <h2>Information We Collect</h2>
               </div>
               <p>
-                To provide verified property due diligence, Property Suraksha collects information you provide directly during intake, including identity details (name, email, phone number) and property-related records (copies of sale deeds, parent title deeds, layout sanctions, encumbrance certificates, and mutation records).
+                To provide verified property due diligence, Asset Verify collects information you provide directly during intake, including identity details (name, email, phone number) and property-related records (copies of sale deeds, parent title deeds, layout sanctions, encumbrance certificates, and mutation records).
               </p>
             </section>
 
@@ -69,7 +69,7 @@ export const PrivacyPolicy = () => {
                 <h2>256-Bit Cryptographic Storage</h2>
               </div>
               <p>
-                All documents uploaded to the Property Suraksha platform are encrypted in transit using Transport Layer Security (TLS 1.3) and encrypted at rest with AES-256 standard encryption on ISO 27001-certified data centers.
+                All documents uploaded to the Asset Verify platform are encrypted in transit using Transport Layer Security (TLS 1.3) and encrypted at rest with AES-256 standard encryption on ISO 27001-certified data centers.
               </p>
             </section>
 

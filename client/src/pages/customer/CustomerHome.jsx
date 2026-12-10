@@ -272,7 +272,7 @@ export const CustomerHome = () => {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '1.4rem', marginBottom: '1.8rem' }}>
                 <div>
                   <span className="published-badge" style={{ marginBottom: '0.6rem' }}>
-                    <CheckCircle size={14} /> Certified by Property Suraksha Legal Board
+                    <CheckCircle size={14} /> Certified by Asset Verify Legal Board
                   </span>
                   <h2 style={{ color: '#ffffff', margin: '0.3rem 0 0', fontSize: '1.5rem' }}>{selectedCase.report_title}</h2>
                 </div>

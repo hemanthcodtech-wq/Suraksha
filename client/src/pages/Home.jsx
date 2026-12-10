@@ -453,7 +453,7 @@ export const Home = () => {
       </section>
 
       {/* =========================================
-          06. WHY CHOOSE PROPERTY SURAKSHA?
+          06. WHY CHOOSE ASSET VERIFY?
           ========================================= */}
       <section className="why-choose-section">
         <div className="container">
@@ -462,7 +462,7 @@ export const Home = () => {
               <span className="section-badge">Client Advantage</span>
             </ScrollReveal>
             <UnravelHeading as="h2" className="section-title">
-              Why Choose Property Suraksha?
+              Why Choose Asset Verify?
             </UnravelHeading>
             <ScrollReveal animation="fadeUp" delay={0.15}>
               <p className="section-subtitle max-w-700">
@@ -582,7 +582,7 @@ export const Home = () => {
                   <div>
                     <span className="sample-report-tag">LEGAL OPINION REPORT</span>
                     <h4 className="sample-report-title">Survey No. 182/B, Gachibowli</h4>
-                    <p className="sample-report-meta">Case Ref: #PS-84920 • Property Suraksha Legal Board</p>
+                    <p className="sample-report-meta">Case Ref: #PS-84920 • Asset Verify Legal Board</p>
                   </div>
                   <div className="sample-score-badge">
                     <span className="score-label">RISK STATUS</span>
@@ -655,7 +655,7 @@ export const Home = () => {
                   <span className="dot-yellow"></span>
                   <span className="dot-green"></span>
                 </div>
-                <div className="portal-title-bar">Property Suraksha — Case Management Portal</div>
+                <div className="portal-title-bar">Asset Verify — Case Management Portal</div>
               </div>
 
               <div className="portal-body">
@@ -783,7 +783,7 @@ export const Home = () => {
           <ScrollReveal animation="fadeUp" className="legal-boundary-note">
             <AlertTriangle size={20} className="boundary-icon" />
             <p>
-              <strong>Important Scope Note:</strong> Property Suraksha provides comprehensive professional legal opinions based upon presented records and sub-registrar revenue checks. This service supports informed investment decisions but does not guarantee the complete absence of every concealed civil dispute or unrecorded claim.
+              <strong>Important Scope Note:</strong> Asset Verify provides comprehensive professional legal opinions based upon presented records and sub-registrar revenue checks. This service supports informed investment decisions but does not guarantee the complete absence of every concealed civil dispute or unrecorded claim.
             </p>
           </ScrollReveal>
         </div>

@@ -1,4 +1,4 @@
-# Property Suraksha Production Robots.txt
+# Asset Verify Production Robots.txt
 # https://propertysuraksh.com/
 
 User-agent: *

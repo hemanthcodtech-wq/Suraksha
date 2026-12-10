@@ -21,8 +21,8 @@ export const Header = () => {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="container header-container">
-        {/* 1. Logo: PROPERTY SURAKSHA */}
-        <Link to="/" className="header-brand" aria-label="PROPERTY SURAKSHA">
+        {/* 1. Logo: Asset Verify */}
+        <Link to="/" className="header-brand" aria-label="Asset Verify">
           <Logo size="normal" />
         </Link>
 

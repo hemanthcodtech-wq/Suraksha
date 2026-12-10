@@ -26,7 +26,7 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'online',
     timestamp: new Date().toISOString(),
-    service: 'Property Suraksha Express Backend (Neon PostgreSQL)'
+    service: 'Asset Verify Express Backend (Neon PostgreSQL)'
   });
 });
 
@@ -40,7 +40,7 @@ const startServer = async () => {
     }
 
     app.listen(PORT, () => {
-      console.log(`🚀 Property Suraksha Backend running on port ${PORT}`);
+      console.log(`🚀 Asset Verify Backend running on port ${PORT}`);
       console.log(`📡 Admin API active at http://localhost:${PORT}/api/admin`);
     });
   } catch (error) {

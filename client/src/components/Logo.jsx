@@ -1,12 +1,12 @@
 import React from 'react';
-import logoImg from '../assets/logo.png';
+import logoImg from '../assets/ologo.png';
 
 export const Logo = ({ size = 'normal', inverted = false }) => {
   return (
     <div className={`logo-wrapper logo-${size} ${inverted ? 'logo-inverted' : ''}`}>
       <img 
         src={logoImg} 
-        alt="Property Suraksha Logo" 
+        alt="Asset Verify Logo" 
         className="logo-img" 
       />
     </div>

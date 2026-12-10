@@ -25,7 +25,7 @@ export const TermsOfService = () => {
             <span className="policy-tag-badge">USER AGREEMENT</span>
             <h1 className="policy-title">Terms & Conditions of Service</h1>
             <p className="policy-meta">
-              <strong>PROPERTY SURAKSHA</strong> • Last Updated: October 2026 • Governing Law: India
+              <strong>ASSET VERIFY</strong> • Last Updated: October 2026 • Governing Law: India
             </p>
           </div>
         </div>
@@ -40,7 +40,7 @@ export const TermsOfService = () => {
                 <h2>Acceptance of Terms</h2>
               </div>
               <p>
-                By visiting, accessing, or placing a verification order on <strong>PROPERTY SURAKSHA</strong>, you acknowledge and agree to be bound by these Terms & Conditions. If you disagree with any provision, you must discontinue platform use.
+                By visiting, accessing, or placing a verification order on <strong>ASSET VERIFY</strong>, you acknowledge and agree to be bound by these Terms & Conditions. If you disagree with any provision, you must discontinue platform use.
               </p>
             </section>
 
@@ -50,7 +50,7 @@ export const TermsOfService = () => {
                 <h2>Scope of Legal Due Diligence</h2>
               </div>
               <p>
-                Property Suraksha provides technology and administrative coordination enabling property verification and advocate legal scrutiny. The analysis is performed strictly within the agreed case scope based on records made accessible by the customer and available in statutory public registries.
+                Asset Verify provides technology and administrative coordination enabling property verification and advocate legal scrutiny. The analysis is performed strictly within the agreed case scope based on records made accessible by the customer and available in statutory public registries.
               </p>
               <div className="policy-callout-note">
                 <AlertTriangle size={20} className="callout-icon" />

@@ -257,7 +257,7 @@ export const AdminPanel = () => {
               {activeTab === 'advocates' && 'Advocate Directory & Registration'}
               {activeTab === 'approvals' && 'Advocate Document Approvals for Client Portal'}
             </h2>
-            <p>Property Suraksha Central Intelligence • Neon PostgreSQL Powered</p>
+            <p>Asset Verify Central Intelligence • Neon PostgreSQL Powered</p>
           </div>
 
           <div className="admin-topbar-actions">
@@ -578,7 +578,7 @@ export const AdminPanel = () => {
               <div className="card-block-header">
                 <div>
                   <h3>Panel Advocates Registry</h3>
-                  <p className="card-sub-p">Bar-admitted property verification attorneys on the Property Suraksha panel.</p>
+                  <p className="card-sub-p">Bar-admitted property verification attorneys on the Asset Verify panel.</p>
                 </div>
                 <button 
                   className="admin-btn-gold"

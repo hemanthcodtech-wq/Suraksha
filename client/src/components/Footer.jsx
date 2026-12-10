@@ -24,7 +24,7 @@ export const Footer = () => {
             <Logo size="normal" />
           </Link>
           <p className="footer-brand-desc">
-            PROPERTY SURAKSHA is India's premier property legal verification platform. We empower buyers and investors with expert advocate due diligence, 30-year title checks, and structured risk assessment reports.
+            ASSET VERIFY is India's premier property legal verification platform. We empower buyers and investors with expert advocate due diligence, 30-year title checks, and structured risk assessment reports.
           </p>
           <div className="footer-trust-badge">
             <ShieldCheck size={18} className="trust-icon" />
@@ -90,7 +90,7 @@ export const Footer = () => {
           <div className="disclaimer-content">
             <AlertTriangle size={16} className="disclaimer-icon" />
             <p>
-              <strong>Legal Disclaimer:</strong> Property Suraksha provides legal opinion reports and documentation verification conducted by independent advocates. Verification findings support informed decisions but do not constitute an absolute guarantee of title or indemnity against future undisclosed third-party statutory disputes.
+              <strong>Legal Disclaimer:</strong> Asset Verify provides legal opinion reports and documentation verification conducted by independent advocates. Verification findings support informed decisions but do not constitute an absolute guarantee of title or indemnity against future undisclosed third-party statutory disputes.
             </p>
           </div>
         </div>
@@ -99,7 +99,7 @@ export const Footer = () => {
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
           <p className="footer-copyright">
-            &copy; {new Date().getFullYear()} PROPERTY SURAKSHA. All rights reserved.
+            &copy; {new Date().getFullYear()} ASSET VERIFY. All rights reserved.
           </p>
           <div className="footer-bottom-links">
             <Link to="/privacy">Privacy Policy</Link>

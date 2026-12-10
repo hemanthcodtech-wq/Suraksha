@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import logoImg from '../../assets/logo.png';
+import logoImg from '../../assets/ologo.png';
 import './SplashScreen.css';
 
 export const SplashScreen = ({ onComplete }) => {
@@ -60,7 +60,7 @@ export const SplashScreen = ({ onComplete }) => {
               <div className="splash-boom-wave-1"></div>
               <div className="splash-boom-wave-2"></div>
 
-              <img src={logoImg} alt="PROPERTY SURAKSHA" className="splash-logo-img" />
+              <img src={logoImg} alt="ASSET VERIFY" className="splash-logo-img" />
               <div className="splash-gold-ring"></div>
             </motion.div>
 
@@ -70,7 +70,7 @@ export const SplashScreen = ({ onComplete }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.25 }}
             >
-              <h2 className="splash-brand-title">PROPERTY SURAKSHA</h2>
+              <h2 className="splash-brand-title">ASSET VERIFY</h2>
               <p className="splash-tagline">VERIFY • PROTECT • INVEST</p>
             </motion.div>
 

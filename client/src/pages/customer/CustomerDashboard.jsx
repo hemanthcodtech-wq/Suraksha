@@ -106,7 +106,7 @@ export const CustomerDashboard = () => {
               Your Real-Time <span style={{ color: '#ebd37d' }}>Verification Tracker</span>
             </h1>
             <p style={{ color: '#cbd5e1', fontSize: '0.95rem', margin: 0, maxWidth: '650px' }}>
-              Track the progress of your title scrutiny, assigned bar-admitted advocate, and official clearance certificate approved by Property Suraksha Administrator.
+              Track the progress of your title scrutiny, assigned bar-admitted advocate, and official clearance certificate approved by Asset Verify Administrator.
             </p>
           </div>
           <Link to="/get-started" className="admin-btn-gold" style={{ padding: '0.75rem 1.4rem' }}>
@@ -227,7 +227,7 @@ export const CustomerDashboard = () => {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '1.4rem', marginBottom: '1.8rem' }}>
                   <div>
                     <span className="published-badge" style={{ marginBottom: '0.6rem' }}>
-                      <CheckCircle size={14} /> Certified by Property Suraksha Legal Board
+                      <CheckCircle size={14} /> Certified by Asset Verify Legal Board
                     </span>
                     <h2 style={{ color: '#ffffff', margin: '0.3rem 0 0', fontSize: '1.5rem' }}>{selectedCase.report_title}</h2>
                   </div>

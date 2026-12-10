@@ -23,59 +23,26 @@
   text-decoration: none;
 }
 
-.logo-wrapper {
-  display: flex;
-  align-items: center;
-  position: relative;
+.header-brand .logo-wrapper {
+  padding: 6px 15px;
+  border-radius: 12px;
 }
 
-/* Radiant white bloom / backlight aura behind the logo */
-.logo-wrapper::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 118%;
-  height: 95%;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.85) 45%, rgba(255, 255, 255, 0) 75%);
-  filter: blur(12px);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+.header-brand:hover .logo-wrapper {
+  transform: translateY(-1px);
+  border-color: #D4AF37;
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.28), 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
-.header-brand:hover .logo-wrapper::before {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1.15);
-  filter: blur(14px);
-}
-
-.logo-normal .logo-img {
+.navbar-header .logo-normal .logo-img {
   position: relative;
   z-index: 1;
-  height: 84px;
+  height: 46px;
+  max-height: 46px;
   width: auto;
+  max-width: 185px;
   object-fit: contain;
-  background: transparent;
-  padding: 0;
-  border-radius: 0;
-  box-shadow: none;
-  /* Multi-stage crisp white boom glow */
-  filter: drop-shadow(0 0 4px #ffffff) 
-          drop-shadow(0 0 14px rgba(255, 255, 255, 0.98)) 
-          drop-shadow(0 0 28px rgba(255, 255, 255, 0.85)) 
-          drop-shadow(0 0 48px rgba(255, 255, 255, 0.6));
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.logo-normal .logo-img:hover {
-  transform: scale(1.05);
-  filter: drop-shadow(0 0 6px #ffffff) 
-          drop-shadow(0 0 18px rgba(255, 255, 255, 1)) 
-          drop-shadow(0 0 36px rgba(255, 255, 255, 0.95)) 
-          drop-shadow(0 0 55px rgba(212, 175, 55, 0.55));
+  transition: transform 0.25s ease;
 }
 
 .header-nav {
@@ -431,28 +398,18 @@
 
 @media (max-width: 540px) {
   .navbar-header {
-    padding: 0.4rem 0;
+    padding: 0.45rem 0;
   }
 
-  .logo-wrapper::before {
-    width: 130%;
-    height: 105%;
-    filter: blur(14px);
-    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0) 80%);
+  .header-brand .logo-wrapper {
+    padding: 4px 10px;
+    border-radius: 10px;
   }
 
-  .logo-normal .logo-img {
-    height: 76px;
-    max-width: 190px;
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    transform: none;
-    filter: drop-shadow(0 0 5px #ffffff) 
-            drop-shadow(0 0 16px rgba(255, 255, 255, 0.98)) 
-            drop-shadow(0 0 32px rgba(255, 255, 255, 0.8)) 
-            drop-shadow(0 0 45px rgba(255, 255, 255, 0.5));
+  .navbar-header .logo-normal .logo-img {
+    height: 36px;
+    max-height: 36px;
+    max-width: 145px;
   }
 
   .header-actions {

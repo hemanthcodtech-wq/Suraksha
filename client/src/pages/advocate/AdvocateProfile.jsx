@@ -78,7 +78,7 @@ export const AdvocateProfile = () => {
       <header className="admin-topbar">
         <div className="admin-topbar-title">
           <h2>Advocate Counsel Profile</h2>
-          <p>Manage your professional credentials, legal specialization, and contact information visible across PropertySuraksha</p>
+          <p>Manage your professional credentials, legal specialization, and contact information visible across Asset Verify</p>
         </div>
       </header>
 

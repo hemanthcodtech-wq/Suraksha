@@ -215,7 +215,7 @@ export const HowItWorks = () => {
             </div>
 
             <motion.p variants={fadeUpVariant} className="how-hero-desc">
-              Buying land, an apartment, or a house is a significant decision. Property Suraksha helps you follow a clear process to submit your property details, arrange relevant document checks, and receive a verification report based on the agreed scope.
+              Buying land, an apartment, or a house is a significant decision. Asset Verify helps you follow a clear process to submit your property details, arrange relevant document checks, and receive a verification report based on the agreed scope.
             </motion.p>
             
             <motion.div variants={fadeUpVariant} className="how-hero-buttons">
@@ -362,7 +362,7 @@ export const HowItWorks = () => {
                   <span className="window-dot dot-red"></span>
                   <span className="window-dot dot-yellow"></span>
                   <span className="window-dot dot-green"></span>
-                  <span className="window-title">Property Suraksha Case Tracker</span>
+                  <span className="window-title">Asset Verify Case Tracker</span>
                 </div>
                 <div className="mini-window-body">
                   <div className="mini-case-pill">Case #PS-7104 • Apartment Verification</div>
@@ -457,7 +457,7 @@ export const HowItWorks = () => {
       </section>
 
       {/* =========================================
-          6. WHY CHOOSE PROPERTY SURAKSHA?
+          6. WHY CHOOSE ASSET VERIFY?
           ========================================= */}
       <section className="why-how-section">
         <div className="container">
@@ -466,7 +466,7 @@ export const HowItWorks = () => {
               <span className="section-badge">Core Advantages</span>
             </ScrollReveal>
             <UnravelHeading as="h2" className="how-section-heading">
-              Why Choose Property Suraksha?
+              Why Choose Asset Verify?
             </UnravelHeading>
             <ScrollReveal animation="fadeUp" delay={0.15}>
               <p className="how-section-sub max-w-700">

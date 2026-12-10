@@ -95,7 +95,7 @@ export const Contact = () => {
             animate="visible"
           >
             <motion.span variants={fadeUpVariant} className="section-badge section-badge-dark">
-              CONTACT PROPERTY SURAKSHA
+              CONTACT ASSET VERIFY
             </motion.span>
             
             <div style={{ overflow: 'hidden', margin: '0.9rem 0 1.2rem' }}>
@@ -198,7 +198,7 @@ export const Contact = () => {
                     <CheckCircle2 size={54} className="form-success-icon" />
                     <h3>Enquiry Submitted Successfully!</h3>
                     <p>
-                      Thank you for contacting Property Suraksha. Our legal support coordinator will review your request and get in touch with you shortly.
+                      Thank you for contacting Asset Verify. Our legal support coordinator will review your request and get in touch with you shortly.
                     </p>
                     <button 
                       onClick={() => setFormSubmitted(false)} 
@@ -418,7 +418,7 @@ export const Contact = () => {
           <ScrollReveal animation="scaleUp" className="location-card">
             <div className="location-text">
               <span className="section-badge section-badge-dark">Office & Service Location</span>
-              <h2 className="location-title">Connect With Property Suraksha</h2>
+              <h2 className="location-title">Connect With Asset Verify</h2>
               <p className="location-desc">
                 We aim to make property verification more accessible through a clear digital process and responsive customer support.
               </p>
@@ -436,7 +436,7 @@ export const Contact = () => {
               <div className="map-embed-mock">
                 <div className="map-header-tag">
                   <MapPin size={16} />
-                  <span>Property Suraksha Headquarters — Hyderabad</span>
+                  <span>Asset Verify Headquarters — Hyderabad</span>
                 </div>
                 <div className="map-bg-pattern">
                   <div className="radar-circle"></div>
@@ -459,7 +459,7 @@ export const Contact = () => {
             <div className="contact-cta-overlay"></div>
             <img 
               src={cityBannerImg} 
-              alt="City Skyline Property Suraksha" 
+              alt="City Skyline Asset Verify" 
               className="contact-cta-bg" 
             />
             <div className="contact-cta-content">
@@ -468,7 +468,7 @@ export const Contact = () => {
                 Every Property Question Deserves Clarity.
               </UnravelHeading>
               <p className="contact-cta-desc">
-                Reach out to Property Suraksha and take the next step towards a more informed property decision.
+                Reach out to Asset Verify and take the next step towards a more informed property decision.
               </p>
               <div className="contact-cta-buttons">
                 <MagneticButton strength={15}>

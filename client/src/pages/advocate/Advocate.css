@@ -22,23 +22,23 @@
 
 .advocate-mobile-header .logo-wrapper,
 .admin-mobile-header .logo-wrapper {
-  max-height: 40px;
-  overflow: hidden;
+  padding: 4px 10px;
+  border-radius: 9px;
 }
 
 .advocate-mobile-header .logo-img,
 .admin-mobile-header .logo-img {
-  height: 38px !important;
-  max-height: 38px !important;
+  height: 28px !important;
+  max-height: 28px !important;
   width: auto !important;
-  max-width: 140px !important;
+  max-width: 125px !important;
   object-fit: contain !important;
 }
 
 .advocate-sidebar-header .logo-img,
 .admin-sidebar-header .logo-img {
-  height: 48px !important;
-  max-height: 48px !important;
+  height: 40px !important;
+  max-height: 40px !important;
   width: auto !important;
   max-width: 170px !important;
   object-fit: contain !important;

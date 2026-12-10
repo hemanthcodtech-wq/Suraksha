@@ -93,7 +93,7 @@ export const CustomerProfile = () => {
 
           <div className="intake-notice" style={{ marginTop: '1.2rem' }}>
             <ShieldCheck size={20} className="intake-shield" />
-            <p>Your contact details are encrypted and only accessible to Property Suraksha administrators and assigned property advocates.</p>
+            <p>Your contact details are encrypted and only accessible to Asset Verify administrators and assigned property advocates.</p>
           </div>
 
           <div style={{ marginTop: '2rem', display: 'flex', justifyContent: 'flex-end' }}>

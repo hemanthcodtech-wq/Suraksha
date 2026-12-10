@@ -25,7 +25,7 @@ export const RefundPolicy = () => {
             <span className="policy-tag-badge">TRANSPARENT COMMERCE</span>
             <h1 className="policy-title">Refund & Cancellation Policy</h1>
             <p className="policy-meta">
-              <strong>PROPERTY SURAKSHA</strong> • Last Updated: October 2026 • Fair Refund Framework
+              <strong>ASSET VERIFY</strong> • Last Updated: October 2026 • Fair Refund Framework
             </p>
           </div>
         </div>

@@ -39,7 +39,7 @@ export const About = () => {
           <div className="about-hero-overlay"></div>
           <motion.img 
             src={aboutLegalImg} 
-            alt="Property Suraksha Legal Scale & Property" 
+            alt="Asset Verify Legal Scale & Property" 
             className="about-hero-bg"
             initial={{ scale: 1.06, opacity: 0.8 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -55,7 +55,7 @@ export const About = () => {
             animate="visible"
           >
             <motion.span variants={fadeUpVariant} className="section-badge section-badge-dark">
-              ABOUT PROPERTY SURAKSHA
+              ABOUT ASSET VERIFY
             </motion.span>
             
             <div style={{ overflow: 'hidden', margin: '0.9rem 0 1.2rem' }}>
@@ -66,7 +66,7 @@ export const About = () => {
             </div>
 
             <motion.p variants={fadeUpVariant} className="about-hero-desc">
-              Property Suraksha helps individuals make more informed real-estate decisions through structured property document verification, legal review, and a transparent verification process.
+              Asset Verify helps individuals make more informed real-estate decisions through structured property document verification, legal review, and a transparent verification process.
             </motion.p>
             
             <motion.div variants={fadeUpVariant} className="about-hero-buttons">
@@ -96,7 +96,7 @@ export const About = () => {
                 A More Confident Way to Verify Property
               </UnravelHeading>
               <p>
-                Property Suraksha is a property verification platform designed to help buyers, investors, and property owners approach real-estate transactions with greater clarity and confidence.
+                Asset Verify is a property verification platform designed to help buyers, investors, and property owners approach real-estate transactions with greater clarity and confidence.
               </p>
               <p>
                 Property-related decisions often involve complex documents, multiple checks, and significant financial commitments. Understanding the available records and identifying potential discrepancies before proceeding can make an important difference.
@@ -433,7 +433,7 @@ export const About = () => {
                 We believe customers deserve a clear understanding of the service they request, the documents being reviewed, the applicable charges, and the findings provided.
               </p>
               <p className="commitment-sub">
-                Property Suraksha is committed to building a transparent customer experience through clear communication, organised case management, responsible document handling, and access to reports within the agreed scope of work.
+                Asset Verify is committed to building a transparent customer experience through clear communication, organised case management, responsible document handling, and access to reports within the agreed scope of work.
               </p>
             </div>
           </ScrollReveal>
@@ -483,7 +483,7 @@ export const About = () => {
           <div className="about-disclaimer-box">
             <AlertTriangle size={20} className="disclaimer-alert-icon" />
             <p>
-              <strong>Legal Disclaimer:</strong> Property Suraksha facilitates property verification and related review services according to the scope agreed for each case. Verification is based on the documents, information, records, and checks available or accessible for the engagement. It does not guarantee title, ownership, legal compliance, or the absence of undiscovered disputes, liabilities, fraud, or other risks. Customers should obtain independent professional advice where appropriate.
+              <strong>Legal Disclaimer:</strong> Asset Verify facilitates property verification and related review services according to the scope agreed for each case. Verification is based on the documents, information, records, and checks available or accessible for the engagement. It does not guarantee title, ownership, legal compliance, or the absence of undiscovered disputes, liabilities, fraud, or other risks. Customers should obtain independent professional advice where appropriate.
             </p>
           </div>
         </div>

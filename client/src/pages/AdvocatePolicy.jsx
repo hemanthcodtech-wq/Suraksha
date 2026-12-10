@@ -31,7 +31,7 @@ export const AdvocatePolicy = () => {
             <span className="policy-tag-badge">LEGAL COMPLIANCE</span>
             <h1 className="policy-title">Advocate and Professional Engagement Policy</h1>
             <p className="policy-meta">
-              <strong>PROPERTY SURAKSHA</strong> • Last Updated: October 2026 • Bar Council Compliant
+              <strong>ASSET VERIFY</strong> • Last Updated: October 2026 • Bar Council Compliant
             </p>
           </div>
         </div>
@@ -49,7 +49,7 @@ export const AdvocatePolicy = () => {
                 <h2>Purpose</h2>
               </div>
               <p>
-                This policy describes the general process for assigning property verification cases to advocates or other authorized professionals through <strong>PROPERTY SURAKSHA</strong>.
+                This policy describes the general process for assigning property verification cases to advocates or other authorized professionals through <strong>ASSET VERIFY</strong>.
               </p>
               <p>
                 The specific responsibilities of each professional are governed by the applicable engagement terms, agreed scope, and professional rules under the Advocates Act, 1961 and relevant Bar Council guidelines.

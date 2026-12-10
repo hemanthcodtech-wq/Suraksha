@@ -19,7 +19,7 @@ transporter.verify((error, success) => {
   if (error) {
     console.warn('⚠️ SMTP Connection Notice:', error.message);
   } else {
-    console.log('📬 Property Suraksha Gmail SMTP Transporter ready to send emails.');
+    console.log('📬 Asset Verify Gmail SMTP Transporter ready to send emails.');
   }
 });
 
@@ -33,7 +33,7 @@ const getLuxuryEmailHtml = ({ preheader, headline, bodyContent, actionBtnText, a
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Property Suraksha</title>
+    <title>Asset Verify</title>
     <style>
       body { margin: 0; padding: 0; background-color: #030812; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
       table { border-collapse: collapse; }
@@ -60,7 +60,7 @@ const getLuxuryEmailHtml = ({ preheader, headline, bodyContent, actionBtnText, a
       <div class="email-card">
         <div class="header-bar">
           <div class="badge-pill">${badgeText}</div>
-          <div class="brand-title">PROPERTY <span class="brand-gold">SURAKSHA</span></div>
+          <div class="brand-title">ASSET <span class="brand-gold">VERIFY</span></div>
           <div style="font-size: 11px; letter-spacing: 0.2em; color: #94a3b8; margin-top: 4px;">VERIFY • PROTECT • INVEST</div>
         </div>
         <div class="content-body">
@@ -73,7 +73,7 @@ const getLuxuryEmailHtml = ({ preheader, headline, bodyContent, actionBtnText, a
           ` : ''}
         </div>
         <div class="footer-bar">
-          <p style="margin: 0 0 6px;">PropertySuraksha Legal Operations • Encrypted 256-bit Title Diligence</p>
+          <p style="margin: 0 0 6px;">Asset Verify Legal Operations • Encrypted 256-bit Title Diligence</p>
           <p style="margin: 0;">Securing land, apartment, and villa transactions with bar-admitted property advocates.</p>
         </div>
       </div>
@@ -88,15 +88,15 @@ const getLuxuryEmailHtml = ({ preheader, headline, bodyContent, actionBtnText, a
  */
 export const sendCustomerOtpEmail = async (customerEmail, customerName, otpCode) => {
   const mailOptions = {
-    from: `"Property Suraksha Verification" <${process.env.EMAIL_USER}>`,
+    from: `"Asset Verify Verification" <${process.env.EMAIL_USER}>`,
     to: customerEmail,
-    subject: `🔐 Your Property Suraksha Verification OTP: ${otpCode}`,
+    subject: `🔐 Your Asset Verify Verification OTP: ${otpCode}`,
     html: getLuxuryEmailHtml({
       badgeText: 'SECURITY AUTHENTICATION',
       headline: `Your One-Time Passcode (OTP)`,
       bodyContent: `
         <p>Dear <strong>${customerName || 'Valued Client'}</strong>,</p>
-        <p>We received an authentication request to access your Property Suraksha Customer Portal.</p>
+        <p>We received an authentication request to access your Asset Verify Customer Portal.</p>
         <div class="otp-display-box">
           <div style="font-size: 12px; font-weight: 700; color: #cbd5e1; letter-spacing: 0.1em; text-transform: uppercase;">One-Time Passcode</div>
           <div class="otp-code">${otpCode}</div>
@@ -119,14 +119,14 @@ export const sendAdminNewClientNotification = async (clientCase) => {
   const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL || process.env.EMAIL_USER;
 
   const mailOptions = {
-    from: `"Property Suraksha Alert" <${process.env.EMAIL_USER}>`,
+    from: `"Asset Verify Alert" <${process.env.EMAIL_USER}>`,
     to: adminEmail,
     subject: `🔔 New Client Verification Case Received: ${clientCase.case_reference} (${clientCase.client_name})`,
     html: getLuxuryEmailHtml({
       badgeText: 'ADMIN ACTION REQUIRED',
       headline: `New Verification Request Submitted`,
       bodyContent: `
-        <p>A new client has completed the <strong>/get-started</strong> intake portal on Property Suraksha.</p>
+        <p>A new client has completed the <strong>/get-started</strong> intake portal on Asset Verify.</p>
         
         <div class="info-box">
           <div class="info-row"><span class="info-label">Case Reference:</span> <span class="info-value" style="color: #ebd37d;">${clientCase.case_reference}</span></div>
@@ -156,7 +156,7 @@ export const sendAdminNewClientNotification = async (clientCase) => {
 export const sendAdvocateAssignedNotification = async (clientCase, advocate) => {
   // 4A. Email to Customer
   const customerEmailPromise = transporter.sendMail({
-    from: `"Property Suraksha Legal Operations" <${process.env.EMAIL_USER}>`,
+    from: `"Asset Verify Legal Operations" <${process.env.EMAIL_USER}>`,
     to: clientCase.client_email,
     subject: `⚖️ Legal Counsel Assigned: Case ${clientCase.case_reference} is Under Scrutiny`,
     html: getLuxuryEmailHtml({
@@ -184,7 +184,7 @@ export const sendAdvocateAssignedNotification = async (clientCase, advocate) => 
 
   // 4B. Email to Assigned Advocate
   const advocateEmailPromise = transporter.sendMail({
-    from: `"Property Suraksha Admin" <${process.env.EMAIL_USER}>`,
+    from: `"Asset Verify Admin" <${process.env.EMAIL_USER}>`,
     to: advocate.email,
     subject: `📂 New Verification Case Assigned to You: ${clientCase.case_reference}`,
     html: getLuxuryEmailHtml({
@@ -218,7 +218,7 @@ export const sendAdvocateAssignedNotification = async (clientCase, advocate) => 
  */
 export const sendReportApprovedNotification = async (clientCase, report, advocate) => {
   const mailOptions = {
-    from: `"Property Suraksha Quality Desk" <${process.env.EMAIL_USER}>`,
+    from: `"Asset Verify Quality Desk" <${process.env.EMAIL_USER}>`,
     to: clientCase.client_email,
     subject: `🎉 Final Legal Opinion Approved & Released: Case ${clientCase.case_reference}`,
     html: getLuxuryEmailHtml({

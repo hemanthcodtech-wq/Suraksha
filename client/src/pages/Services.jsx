@@ -170,7 +170,7 @@ export const Services = () => {
             </div>
 
             <motion.p variants={fadeUpVariant} className="services-hero-desc">
-              Make your property decisions with greater confidence. Property Suraksha helps you request relevant document checks and legal review services based on your property's requirements.
+              Make your property decisions with greater confidence. Asset Verify helps you request relevant document checks and legal review services based on your property's requirements.
             </motion.p>
             
             <motion.div variants={fadeUpVariant} className="services-hero-buttons">
@@ -398,7 +398,7 @@ export const Services = () => {
       </section>
 
       {/* =========================================
-          6. WHY CHOOSE PROPERTY SURAKSHA?
+          6. WHY CHOOSE ASSET VERIFY?
           ========================================= */}
       <section className="why-services-section">
         <div className="container">
@@ -407,7 +407,7 @@ export const Services = () => {
               <span className="section-badge">Client Assurance</span>
             </ScrollReveal>
             <UnravelHeading as="h2" className="services-section-heading">
-              Why Choose Property Suraksha?
+              Why Choose Asset Verify?
             </UnravelHeading>
             <ScrollReveal animation="fadeUp" delay={0.15}>
               <p className="services-section-sub max-w-700">
@@ -541,7 +541,7 @@ export const Services = () => {
           <div className="disclaimer-strip-inner">
             <AlertTriangle size={18} className="strip-alert-icon" />
             <p>
-              <strong>Footer Disclaimer:</strong> Property Suraksha provides verification and review services within the scope agreed for each case. Findings depend on available information, accessible records, and checks performed. The service is not a guarantee of ownership, title validity, legal compliance, or the absence of all risks. Advocate services and any applicable third-party or government charges should be explained in the relevant quotation and terms.
+              <strong>Footer Disclaimer:</strong> Asset Verify provides verification and review services within the scope agreed for each case. Findings depend on available information, accessible records, and checks performed. The service is not a guarantee of ownership, title validity, legal compliance, or the absence of all risks. Advocate services and any applicable third-party or government charges should be explained in the relevant quotation and terms.
             </p>
           </div>
         </div>

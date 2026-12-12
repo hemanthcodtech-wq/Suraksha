@@ -177,24 +177,6 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
     if (!selectedService) {
       newErrors.serviceType = 'Please select Document Verification to continue.';
     }
-    if (!formData.propertyType?.trim()) {
-      newErrors.propertyType = 'Property category is required';
-    }
-    if (!formData.city?.trim()) {
-      newErrors.city = 'City & State is required';
-    }
-    if (!formData.projectOrSurvey?.trim()) {
-      newErrors.projectOrSurvey = 'Project / Layout / Society name is required';
-    }
-    if (!formData.sellerOrBuilder?.trim()) {
-      newErrors.sellerOrBuilder = 'Builder / Developer / Seller name is required';
-    }
-    if (!formData.comments?.trim()) {
-      newErrors.comments = 'Please provide notes or specific concerns to guide our verification';
-    }
-    if (formData.uploadedFilesCount === 0) {
-      newErrors.propertyDocs = 'Please upload at least one relevant property document';
-    }
     if (!formData.customerName?.trim()) {
       newErrors.customerName = 'Full legal name is required';
     }
@@ -207,6 +189,9 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
       newErrors.customerEmail = 'Email address is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.customerEmail.trim())) {
       newErrors.customerEmail = 'Please enter a valid email address';
+    }
+    if (formData.uploadedFilesCount === 0) {
+      newErrors.propertyDocs = 'Please upload at least one relevant property document';
     }
     if (!paymentScreenshotFile) {
       newErrors.paymentScreenshot = 'Please upload the payment transaction screenshot after scanning the QR code';
@@ -328,11 +313,11 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
     try {
       // Build multipart FormData with documents and payment screenshot
       const payload = new FormData();
-      payload.append('serviceType', formData.serviceType);
-      payload.append('propertyType', formData.propertyType);
-      payload.append('city', `${formData.city}${formData.state ? `, ${formData.state}` : ''}`);
-      payload.append('projectOrSurvey', formData.projectOrSurvey);
-      payload.append('sellerOrBuilder', formData.sellerOrBuilder);
+      payload.append('serviceType', formData.serviceType || 'document');
+      payload.append('propertyType', formData.propertyType || 'Document Verification');
+      payload.append('city', formData.city ? `${formData.city}${formData.state ? `, ${formData.state}` : ''}` : 'Not Specified');
+      payload.append('projectOrSurvey', formData.projectOrSurvey || 'Document Verification Case');
+      payload.append('sellerOrBuilder', formData.sellerOrBuilder || 'Not Specified');
       payload.append('customerName', formData.customerName);
       payload.append('customerEmail', formData.customerEmail);
       payload.append('customerPhone', formData.customerPhone);
@@ -411,7 +396,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
           <div className="intake-stepper">
             <div className="stepper-step active">
               <div className="stepper-circle">1</div>
-              <span>One-Step Verification — Service, Property Details, Documents & Payment</span>
+              <span>One-Step Verification — Contact Details, Document Upload & UPI Payment</span>
             </div>
           </div>
         )}
@@ -520,7 +505,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
             >
               <div className="step-pane-header">
                 <h3>One-Step Document Verification</h3>
-                <p>Complete your Document Verification request in one single step — review service, enter property details, upload documents, and attach payment proof.</p>
+                <p>Complete your Document Verification request in one single step — enter your contact details, upload documents, and attach payment proof.</p>
               </div>
 
               <div className="service-selection-grid" style={{ marginBottom: '2rem' }}>
@@ -553,89 +538,53 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                 })}
               </div>
 
-              <div className="form-section-title-tag">1. Property Particulars</div>
+              <div className="form-section-title-tag">1. Contact Information</div>
 
-              <div className="form-grid-2">
-                <div className={`form-field ${errors.propertyType ? 'field-error' : ''}`}>
-                  <label>Property Category *</label>
-                  <select 
-                    required
-                    value={formData.propertyType}
-                    onChange={(e) => {
-                      setFormData({...formData, propertyType: e.target.value});
-                      if (errors.propertyType) setErrors(prev => ({...prev, propertyType: null}));
-                    }}
-                  >
-                    <option value="Apartment / Flat">Apartment / Flat</option>
-                    <option value="Independent Villa">Independent Villa</option>
-                    <option value="Open Plot / Layout">Open Plot / Layout</option>
-                    <option value="Agricultural Land">Agricultural Land</option>
-                    <option value="Commercial Space">Commercial Space</option>
-                  </select>
-                  {errors.propertyType && <span className="field-error-msg">{errors.propertyType}</span>}
-                </div>
-
-                <div className={`form-field ${errors.city ? 'field-error' : ''}`}>
-                  <label>City & State *</label>
+              <div className="form-grid-3" style={{ marginBottom: '2rem' }}>
+                <div className={`form-field ${errors.customerName ? 'field-error' : ''}`}>
+                  <label>Full Legal Name *</label>
                   <input 
                     type="text" 
-                    placeholder="e.g. Hyderabad, Telangana" 
+                    placeholder="Enter your name" 
                     required 
-                    value={formData.city}
+                    value={formData.customerName}
                     onChange={(e) => {
-                      setFormData({...formData, city: e.target.value});
-                      if (errors.city) setErrors(prev => ({...prev, city: null}));
+                      setFormData({...formData, customerName: e.target.value});
+                      if (errors.customerName) setErrors(prev => ({...prev, customerName: null}));
                     }}
                   />
-                  {errors.city && <span className="field-error-msg">{errors.city}</span>}
+                  {errors.customerName && <span className="field-error-msg">{errors.customerName}</span>}
                 </div>
-              </div>
 
-              <div className="form-grid-2">
-                <div className={`form-field ${errors.projectOrSurvey ? 'field-error' : ''}`}>
-                  <label>Project / Layout / Society Name *</label>
+                <div className={`form-field ${errors.customerPhone ? 'field-error' : ''}`}>
+                  <label>Mobile Number (for SMS & WhatsApp) *</label>
                   <input 
-                    type="text" 
-                    placeholder="e.g. Prestige High Fields / Survey No. 84" 
+                    type="tel" 
+                    placeholder="+91 98765 43210" 
                     required 
-                    value={formData.projectOrSurvey}
+                    value={formData.customerPhone}
                     onChange={(e) => {
-                      setFormData({...formData, projectOrSurvey: e.target.value});
-                      if (errors.projectOrSurvey) setErrors(prev => ({...prev, projectOrSurvey: null}));
+                      setFormData({...formData, customerPhone: e.target.value});
+                      if (errors.customerPhone) setErrors(prev => ({...prev, customerPhone: null}));
                     }}
                   />
-                  {errors.projectOrSurvey && <span className="field-error-msg">{errors.projectOrSurvey}</span>}
+                  {errors.customerPhone && <span className="field-error-msg">{errors.customerPhone}</span>}
                 </div>
 
-                <div className={`form-field ${errors.sellerOrBuilder ? 'field-error' : ''}`}>
-                  <label>Builder / Developer / Seller Name *</label>
+                <div className={`form-field ${errors.customerEmail ? 'field-error' : ''}`}>
+                  <label>Email Address *</label>
                   <input 
-                    type="text" 
-                    placeholder="e.g. Prestige Group or Seller Name" 
-                    required
-                    value={formData.sellerOrBuilder}
+                    type="email" 
+                    placeholder="name@example.com" 
+                    required 
+                    value={formData.customerEmail}
                     onChange={(e) => {
-                      setFormData({...formData, sellerOrBuilder: e.target.value});
-                      if (errors.sellerOrBuilder) setErrors(prev => ({...prev, sellerOrBuilder: null}));
+                      setFormData({...formData, customerEmail: e.target.value});
+                      if (errors.customerEmail) setErrors(prev => ({...prev, customerEmail: null}));
                     }}
                   />
-                  {errors.sellerOrBuilder && <span className="field-error-msg">{errors.sellerOrBuilder}</span>}
+                  {errors.customerEmail && <span className="field-error-msg">{errors.customerEmail}</span>}
                 </div>
-              </div>
-
-              <div className={`form-field ${errors.comments ? 'field-error' : ''}`}>
-                <label>Additional Notes / Specific Concerns *</label>
-                <textarea 
-                  rows={3} 
-                  required
-                  placeholder="Mention specific concerns such as delay in OC, ancestral title dispute history, or bank mortgage questions..."
-                  value={formData.comments}
-                  onChange={(e) => {
-                    setFormData({...formData, comments: e.target.value});
-                    if (errors.comments) setErrors(prev => ({...prev, comments: null}));
-                  }}
-                ></textarea>
-                {errors.comments && <span className="field-error-msg">{errors.comments}</span>}
               </div>
 
               <div className="form-section-title-tag">2. Document Upload</div>
@@ -763,55 +712,6 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                           </div>
                         );
                       })}
-                    </div>
-                  </div>
-
-                  <div className="form-section-title-tag">3. Contact Information</div>
-
-                  <div className="form-grid-3">
-                    <div className={`form-field ${errors.customerName ? 'field-error' : ''}`}>
-                      <label>Full Legal Name *</label>
-                      <input 
-                        type="text" 
-                        placeholder="Enter your name" 
-                        required 
-                        value={formData.customerName}
-                        onChange={(e) => {
-                          setFormData({...formData, customerName: e.target.value});
-                          if (errors.customerName) setErrors(prev => ({...prev, customerName: null}));
-                        }}
-                      />
-                      {errors.customerName && <span className="field-error-msg">{errors.customerName}</span>}
-                    </div>
-
-                    <div className={`form-field ${errors.customerPhone ? 'field-error' : ''}`}>
-                      <label>Mobile Number (for SMS & WhatsApp) *</label>
-                      <input 
-                        type="tel" 
-                        placeholder="+91 98765 43210" 
-                        required 
-                        value={formData.customerPhone}
-                        onChange={(e) => {
-                          setFormData({...formData, customerPhone: e.target.value});
-                          if (errors.customerPhone) setErrors(prev => ({...prev, customerPhone: null}));
-                        }}
-                      />
-                      {errors.customerPhone && <span className="field-error-msg">{errors.customerPhone}</span>}
-                    </div>
-
-                    <div className={`form-field ${errors.customerEmail ? 'field-error' : ''}`}>
-                      <label>Email Address *</label>
-                      <input 
-                        type="email" 
-                        placeholder="name@example.com" 
-                        required 
-                        value={formData.customerEmail}
-                        onChange={(e) => {
-                          setFormData({...formData, customerEmail: e.target.value});
-                          if (errors.customerEmail) setErrors(prev => ({...prev, customerEmail: null}));
-                        }}
-                      />
-                      {errors.customerEmail && <span className="field-error-msg">{errors.customerEmail}</span>}
                     </div>
                   </div>
 

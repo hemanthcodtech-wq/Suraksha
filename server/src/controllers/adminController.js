@@ -214,11 +214,11 @@ export const createClientCase = async (req, res) => {
 
     const values = [
       caseReference,
-      serviceType,
-      propertyType,
-      city,
-      projectOrSurvey,
-      sellerOrBuilder,
+      serviceType || 'document',
+      propertyType || 'Document Verification',
+      city || 'Not Specified',
+      projectOrSurvey || 'Document Verification Case',
+      sellerOrBuilder || 'Not Specified',
       customerName,
       customerEmail,
       customerPhone,

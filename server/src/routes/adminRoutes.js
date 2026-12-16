@@ -24,7 +24,9 @@ import {
   getClientCaseDetails,
   getCustomerCasesByEmail,
   getPendingPaymentCases,
-  handlePaymentApprovalAction
+  handlePaymentApprovalAction,
+  getRegistrationFeeSetting,
+  updateRegistrationFeeSetting
 } from '../controllers/adminController.js';
 
 const router = express.Router();
@@ -73,5 +75,9 @@ router.get('/customer/cases/:email', getCustomerCasesByEmail);
 // 7. Payment Verifications & Admin Approval (Scanner + Screenshot Upload Flow)
 router.get('/pending-payments', getPendingPaymentCases);
 router.patch('/payment-approval/:caseId', handlePaymentApprovalAction);
+
+// 8. Platform Settings (Admin-configurable customer registration fee)
+router.get('/settings/registration-fee', getRegistrationFeeSetting);
+router.put('/settings/registration-fee', updateRegistrationFeeSetting);
 
 export default router;

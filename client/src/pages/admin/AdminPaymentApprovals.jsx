@@ -24,6 +24,10 @@ export const AdminPaymentApprovals = () => {
   const [screenshotModal, setScreenshotModal] = useState({ open: false, url: '', caseRef: '', clientName: '' });
   const [rejectModal, setRejectModal] = useState({ open: false, caseItem: null, reason: '' });
 
+  const [registrationFee, setRegistrationFee] = useState('4999');
+  const [savedFee, setSavedFee] = useState(4999);
+  const [savingFee, setSavingFee] = useState(false);
+
   const showNotification = (msg, type = 'success') => {
     setNotification({ msg, type });
     setTimeout(() => setNotification(null), 4000);
@@ -32,14 +36,45 @@ export const AdminPaymentApprovals = () => {
   const fetchPendingPayments = async () => {
     setLoading(true);
     try {
-      const res = await adminApi.getPendingPayments();
+      const [res, feeRes] = await Promise.all([
+        adminApi.getPendingPayments(),
+        adminApi.getRegistrationFee().catch(() => ({ success: false }))
+      ]);
       if (res.success && res.cases) {
         setCases(res.cases);
+      }
+      if (feeRes?.success && feeRes.registrationFee) {
+        setSavedFee(Number(feeRes.registrationFee));
+        setRegistrationFee(String(feeRes.registrationFee));
       }
     } catch (err) {
       console.error('Error fetching pending payments:', err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleSaveFee = async (e) => {
+    e.preventDefault();
+    const num = Number(registrationFee);
+    if (!Number.isFinite(num) || num < 1 || num > 500000) {
+      showNotification('Please enter a valid registration fee between ₹1 and ₹5,00,000.', 'error');
+      return;
+    }
+    setSavingFee(true);
+    try {
+      const res = await adminApi.updateRegistrationFee(num);
+      if (res.success) {
+        setSavedFee(res.registrationFee);
+        setRegistrationFee(String(res.registrationFee));
+        showNotification(res.message || `Registration fee updated to ₹${Number(res.registrationFee).toLocaleString('en-IN')}.`);
+      } else {
+        showNotification(res.message || 'Failed to update registration fee.', 'error');
+      }
+    } catch (err) {
+      showNotification('Failed to update registration fee.', 'error');
+    } finally {
+      setSavingFee(false);
     }
   };
 
@@ -108,12 +143,62 @@ export const AdminPaymentApprovals = () => {
         </div>
       </header>
 
+      {/* Customer Registration Fee Control */}
+      <div className="admin-card-block" style={{ marginBottom: '1.8rem', border: '1px solid rgba(212, 175, 55, 0.35)' }}>
+        <div className="card-block-header" style={{ alignItems: 'center', flexWrap: 'wrap', gap: '1.2rem', marginBottom: 0 }}>
+          <div>
+            <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+              <CreditCard size={19} color="#D4AF37" />
+              <span>Customer Registration Fee Setting</span>
+            </h3>
+            <p className="card-sub-p">
+              Set the live amount shown to customers during registration &amp; UPI QR payment. Current active fee: <strong style={{ color: '#ebd37d' }}>₹{Number(savedFee).toLocaleString('en-IN')}</strong>
+            </p>
+          </div>
+
+          <form onSubmit={handleSaveFee} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212, 175, 55, 0.4)', borderRadius: '8px', padding: '0 0.75rem' }}>
+              <span style={{ color: '#ebd37d', fontWeight: 800, fontSize: '1rem', marginRight: '0.35rem' }}>₹</span>
+              <input
+                type="number"
+                min="1"
+                max="500000"
+                step="1"
+                required
+                value={registrationFee}
+                onChange={(e) => setRegistrationFee(e.target.value)}
+                aria-label="Registration Fee Amount in INR"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: '#ffffff',
+                  fontSize: '1rem',
+                  fontWeight: 700,
+                  width: '120px',
+                  padding: '0.55rem 0',
+                  outline: 'none'
+                }}
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={savingFee}
+              className="admin-btn-gold"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.6rem 1.2rem' }}
+            >
+              {savingFee ? <Loader2 size={15} className="spinning" /> : <CheckCircle size={15} />}
+              <span>{savingFee ? 'Saving...' : 'Update Registration Fee'}</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
       <div className="admin-card-block">
         <div className="card-block-header">
           <div>
             <h3>Pending Payment Screenshot Submissions ({cases.length})</h3>
             <p className="card-sub-p">
-              Rule: Verify the transaction screenshot matches the registration fee. Once approved, the lead will appear in the New Clients queue.
+              Rule: Verify the transaction screenshot matches the registration fee (₹{Number(savedFee).toLocaleString('en-IN')}). Once approved, the lead will appear in the New Clients queue.
             </p>
           </div>
         </div>

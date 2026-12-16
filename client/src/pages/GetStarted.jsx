@@ -56,10 +56,22 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
   const [transactionId, setTransactionId] = useState('');
   const [selectedUpiApp, setSelectedUpiApp] = useState('gpay');
   const [upiCopied, setUpiCopied] = useState(false);
+  const [registrationFee, setRegistrationFee] = useState(4999);
+
+  useEffect(() => {
+    adminApi.getRegistrationFee()
+      .then((res) => {
+        if (res?.success && Number(res.registrationFee) > 0) {
+          setRegistrationFee(Number(res.registrationFee));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const UPI_ID = 'gurrala388@federal';
   const PAYEE_NAME = 'GURRALA RAMAKANTH RAYAL';
-  const REGISTRATION_FEE = '4999';
+  const REGISTRATION_FEE = String(registrationFee);
+  const formattedFee = Number(registrationFee).toLocaleString('en-IN');
 
   const upiApps = [
     {
@@ -729,9 +741,9 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                         <QrCode size={16} />
                         <span>ALL UPI APPS & QR SCANNER</span>
                       </div>
-                      <h4>Pay ₹4,999 via Any UPI App & Upload Payment Screenshot</h4>
+                      <h4>Pay ₹{formattedFee} via Any UPI App & Upload Payment Screenshot</h4>
                       <p>
-                        Choose your preferred UPI app or scan the official Asset Verify QR code to pay the registration fee (<strong>₹4,999</strong>). After payment, <strong>upload your payment screenshot below</strong> in one step to submit your verification request.
+                        Choose your preferred UPI app or scan the official Asset Verify QR code to pay the registration fee (<strong>₹{formattedFee}</strong>). After payment, <strong>upload your payment screenshot below</strong> in one step to submit your verification request.
                       </p>
                     </div>
 
@@ -780,7 +792,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                           className="upi-direct-pay-btn"
                         >
                           <Smartphone size={15} />
-                          <span>Pay ₹4,999 via {upiApps.find((a) => a.id === selectedUpiApp)?.name || 'UPI App'}</span>
+                          <span>Pay ₹{formattedFee} via {upiApps.find((a) => a.id === selectedUpiApp)?.name || 'UPI App'}</span>
                         </a>
                       </div>
                     </div>
@@ -799,7 +811,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                           <span className="scanner-verified-tag">
                             <Check size={13} /> Official UPI Scanner
                           </span>
-                          <span className="scanner-amount-label">Registration Fee: ₹4,999</span>
+                          <span className="scanner-amount-label">Registration Fee: ₹{formattedFee}</span>
                           <span className="scanner-helper-text">Scan with Google Pay, PhonePe, Paytm, BHIM or any UPI App</span>
                         </div>
                       </div>
@@ -851,7 +863,7 @@ export const GetStarted = ({ initialCustomer, onCaseCreated, isCustomerPortal = 
                                     <Upload size={22} />
                                   </div>
                                   <strong>Please Upload Your Payment Screenshot Here</strong>
-                                  <p>Attach screenshot (JPG, PNG, PDF) showing completed ₹4,999 payment via {upiApps.find((a) => a.id === selectedUpiApp)?.name || 'UPI'}</p>
+                                  <p>Attach screenshot (JPG, PNG, PDF) showing completed ₹{formattedFee} payment via {upiApps.find((a) => a.id === selectedUpiApp)?.name || 'UPI'}</p>
                                 </div>
                               )}
                             </label>

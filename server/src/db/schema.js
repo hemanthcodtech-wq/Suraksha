@@ -115,6 +115,17 @@ export const initSchema = async () => {
       verified BOOLEAN DEFAULT FALSE,
       created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
     );
+
+    -- 6. Platform Settings table (Admin-configurable Registration Fee, etc.)
+    CREATE TABLE IF NOT EXISTS platform_settings (
+      setting_key VARCHAR(100) PRIMARY KEY,
+      setting_value TEXT NOT NULL,
+      updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    );
+
+    INSERT INTO platform_settings (setting_key, setting_value)
+    VALUES ('registration_fee', '4999')
+    ON CONFLICT (setting_key) DO NOTHING;
   `;
 
   try {

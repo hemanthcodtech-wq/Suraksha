@@ -21,7 +21,8 @@ export const AdminDashboard = () => {
     assigned_in_progress_count: 0,
     active_advocates_count: 0,
     pending_approvals_count: 0,
-    approved_reports_count: 0
+    approved_reports_count: 0,
+    registration_fee: 4999
   });
   const [recentActivity, setRecentActivity] = useState([]);
   const [pendingApprovals, setPendingApprovals] = useState([]);
@@ -107,7 +108,9 @@ export const AdminDashboard = () => {
                 <h3 className="kpi-value" style={{ color: stats.pending_payment_approvals_count > 0 ? '#fbbf24' : undefined }}>
                   {stats.pending_payment_approvals_count || 0}
                 </h3>
-                <span className="kpi-meta" style={{ color: '#f59e0b' }}>Scanner Screenshot Proofs</span>
+                <span className="kpi-meta" style={{ color: '#f59e0b' }}>
+                  Active Fee: ₹{Number(stats.registration_fee || 4999).toLocaleString('en-IN')} • Edit Fee →
+                </span>
               </div>
             </Link>
 

@@ -7,6 +7,38 @@ import {
   sendReportApprovedNotification 
 } from '../utils/mailer.js';
 
+const DEFAULT_REGISTRATION_FEE = 4999;
+
+const ensurePlatformSettingsTable = async () => {
+  await query(`
+    CREATE TABLE IF NOT EXISTS platform_settings (
+      setting_key VARCHAR(100) PRIMARY KEY,
+      setting_value TEXT NOT NULL,
+      updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    );
+  `);
+  await query(
+    `INSERT INTO platform_settings (setting_key, setting_value)
+     VALUES ('registration_fee', $1)
+     ON CONFLICT (setting_key) DO NOTHING;`,
+    [String(DEFAULT_REGISTRATION_FEE)]
+  );
+};
+
+export const getConfiguredRegistrationFee = async () => {
+  try {
+    await ensurePlatformSettingsTable();
+    const res = await query(
+      `SELECT setting_value FROM platform_settings WHERE setting_key = 'registration_fee' LIMIT 1;`
+    );
+    const parsed = Number(res.rows[0]?.setting_value);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_REGISTRATION_FEE;
+  } catch (err) {
+    console.warn('Fallback to default registration fee:', err.message);
+    return DEFAULT_REGISTRATION_FEE;
+  }
+};
+
 // ==========================================
 // 1. DASHBOARD METRICS (Dynamic aggregation)
 // ==========================================
@@ -22,7 +54,10 @@ export const getDashboardStats = async (req, res) => {
         (SELECT COUNT(*) FROM prepared_reports WHERE approval_status = 'Pending Approval') AS pending_approvals_count,
         (SELECT COUNT(*) FROM prepared_reports WHERE approval_status = 'Approved') AS approved_reports_count;
     `;
-    const result = await query(statsQuery);
+    const [result, registrationFee] = await Promise.all([
+      query(statsQuery),
+      getConfiguredRegistrationFee()
+    ]);
 
     // Fetch latest recent activity dynamically
     const recentActivityQuery = `
@@ -44,7 +79,10 @@ export const getDashboardStats = async (req, res) => {
 
     res.json({
       success: true,
-      stats: result.rows[0],
+      stats: {
+        ...result.rows[0],
+        registration_fee: registrationFee
+      },
       recentActivity: recentResult.rows
     });
   } catch (error) {
@@ -187,6 +225,7 @@ export const createClientCase = async (req, res) => {
     }
 
     const { transactionId } = req.body;
+    const configuredFee = await getConfiguredRegistrationFee();
 
     const insertSQL = `
       INSERT INTO cases (
@@ -204,11 +243,12 @@ export const createClientCase = async (req, res) => {
         uploaded_documents,
         status,
         payment_status,
+        payment_amount,
         payment_screenshot_url,
         payment_transaction_id,
         payment_approval_status,
         payment_submitted_at
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, 'New', 'pending', $13, $14, 'pending', CURRENT_TIMESTAMP)
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, 'New', 'pending', $13, $14, $15, 'pending', CURRENT_TIMESTAMP)
       RETURNING *;
     `;
 
@@ -225,6 +265,7 @@ export const createClientCase = async (req, res) => {
       comments || '',
       uploadedDocs.length || (uploadedFilesCount ? Number(uploadedFilesCount) : 1),
       JSON.stringify(uploadedDocs),
+      configuredFee,
       paymentScreenshotUrl,
       transactionId || ''
     ];
@@ -1274,6 +1315,54 @@ export const handlePaymentApprovalAction = async (req, res) => {
     }
   } catch (error) {
     console.error('Error handling payment approval action:', error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// ==========================================
+// 8. PLATFORM SETTINGS (REGISTRATION FEE)
+// ==========================================
+export const getRegistrationFeeSetting = async (req, res) => {
+  try {
+    const registrationFee = await getConfiguredRegistrationFee();
+    res.json({ success: true, registrationFee });
+  } catch (error) {
+    console.error('Error fetching registration fee:', error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const updateRegistrationFeeSetting = async (req, res) => {
+  try {
+    const raw = req.body?.registrationFee;
+    const numericFee = Number(raw);
+
+    if (!Number.isFinite(numericFee) || numericFee < 1 || numericFee > 500000) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please enter a valid registration fee between ₹1 and ₹5,00,000.'
+      });
+    }
+
+    const roundedFee = Math.round(numericFee);
+    await ensurePlatformSettingsTable();
+
+    await query(
+      `INSERT INTO platform_settings (setting_key, setting_value, updated_at)
+       VALUES ('registration_fee', $1, CURRENT_TIMESTAMP)
+       ON CONFLICT (setting_key) DO UPDATE
+         SET setting_value = EXCLUDED.setting_value,
+             updated_at    = CURRENT_TIMESTAMP;`,
+      [String(roundedFee)]
+    );
+
+    res.json({
+      success: true,
+      registrationFee: roundedFee,
+      message: `Customer registration fee updated to ₹${roundedFee.toLocaleString('en-IN')}.`
+    });
+  } catch (error) {
+    console.error('Error updating registration fee:', error);
     res.status(500).json({ success: false, message: error.message });
   }
 };

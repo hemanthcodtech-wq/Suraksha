@@ -166,6 +166,21 @@ export const adminApi = {
       body: JSON.stringify({ action, notes })
     });
     return res.json();
+  },
+
+  // 8. Platform Settings (Admin-configurable Registration Fee)
+  getRegistrationFee: async () => {
+    const res = await fetch(`${API_BASE_URL}/admin/settings/registration-fee`);
+    return res.json();
+  },
+
+  updateRegistrationFee: async (registrationFee) => {
+    const res = await fetch(`${API_BASE_URL}/admin/settings/registration-fee`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ registrationFee })
+    });
+    return res.json();
   }
 };
 
